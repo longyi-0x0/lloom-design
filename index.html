@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lloom 编辑器</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./dist/index.css">
+<style>
+  body {
+    margin: 0;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    font: 13px/1.4 Inter, "Segoe UI", system-ui, sans-serif;
+    color: var(--rw-ink, #241932);
+  }
+  body:has(> .document-files:not([hidden])) { grid-template-rows: auto minmax(0, 1fr); }
+  .document-files {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 6px 10px 0 16px;
+    min-height: 38px;
+    color: var(--rw-ink, #edf2fa);
+  }
+  .document-files svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  .document-files .document-mark { color: var(--rw-accent); width: 22px; height: 22px; }
+  .document-files #filename {
+    flex: 1;
+    margin: 0 6px 0 9px;
+    font: 600 14px/1.4 system-ui, sans-serif;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .lloom-editor .document-files button {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    padding: 0;
+    color: var(--rw-muted);
+    cursor: pointer;
+  }
+  #dirty, #error { order: 1; flex-basis: 100%; overflow-wrap: anywhere; font-size: 12px; }
+  #dirty { color: var(--rw-accent); }
+  #error { color: #ffada1; }
+  #dirty:empty, #error:empty { display: none; }
+</style>
+<div class="document-files" role="group" aria-label="文件">
+  <svg class="document-mark" viewBox="0 0 22 22" role="img" aria-label="lloom"><path d="M1 8 11 3 21 8 11 13Z M1 13 11 18 21 13"/></svg>
+  <h1 id="filename">panel.lloom</h1>
+  <input type="file" accept=".lloom" hidden>
+  <span id="dirty" role="status"></span>
+  <button type="button" id="open" title="打开…" aria-label="打开…"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5h7l2 3h9v10H2Z"/></svg></button>
+  <button type="button" id="download" title="下载" aria-label="下载"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2v12m-5-5 5 5 5-5M2 14v5h18v-5"/></svg></button>
+  <span id="error" role="alert"></span>
+</div>
+<main></main>
+<script type="module" src="./dist/index.js"></script>
+</html>
