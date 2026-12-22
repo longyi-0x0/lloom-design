@@ -1,0 +1,24 @@
+body { margin: 0; }
+#gallery { --lloom-gallery-height: 100dvh; }
+#gallery .project-footer { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+#gallery .project-status {
+  flex: 1;
+  min-width: 0;
+  color: #50576c;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+#gallery .project-status.scanned::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 7px 1px 0;
+  border-radius: 50%;
+  background: #20b48b;
+}
+#gallery .project-actions { display: flex; gap: 3px; }
+#gallery .project-actions .control { border-color: transparent; background: transparent; padding-inline: 6px; font-size: 12px; }
+#gallery .project-actions .control:hover { background: #efedff; }
