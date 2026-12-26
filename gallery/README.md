@@ -61,6 +61,6 @@ node gallery/export.mjs <项目目录> <输出.html>
 在仓库根目录检查设计稿并导出单张预览图：
 
 ```sh
-node apps/cli/cli.cjs check apps/design/docs/web/gallery.lloom
-node apps/cli/cli.cjs render apps/design/docs/web/gallery.lloom --state PortalComparison > comparison.svg
+lloom check docs/web/gallery.lloom
+lloom render docs/web/gallery.lloom --state PortalComparison > comparison.svg
 ```
