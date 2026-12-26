@@ -1,4 +1,4 @@
-import { annotation } from "../../design-project.cjs";
+import { annotation } from "@lonyi/lloom-project";
 import { compileScene } from "@lonyi/lloom-scene";
 import { mountArtwork } from "./artwork.js";
 import { EditorSession, visibleLayers } from "@lonyi/lloom-editor";

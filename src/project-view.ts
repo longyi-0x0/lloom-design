@@ -2,7 +2,7 @@ import { compileScene, createSceneIndex, type Scene, type SceneNode } from "@lon
 import { mountArtwork } from "./artwork.js";
 import { part, readSourceRegions, resolveEvents, resolveStateId, type Rectangle, type ResolvedEvent } from "@lonyi/lloom-core";
 import { createPrototype } from "./prototype.mjs";
-import { projectSpacePath, type ProjectSurface } from "../../design-project.cjs";
+import { projectSpacePath, type ProjectSurface } from "@lonyi/lloom-project";
 import { visibleLayers } from "@lonyi/lloom-editor";
 import { indexProject, projectConditions, projectSvg, type Artboard, type ArtboardContent, type ProjectFiles } from "./project-data.js";
 import { action, append, isTyping, reviewArtwork, reviewStates } from "./review.js";

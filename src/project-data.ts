@@ -1,5 +1,5 @@
 import { part, readDocuments, readSourceRegions, type Document, type DocumentOptions } from "@lonyi/lloom-core";
-import { annotation, projectSpacePath, projectViewport, resolveProjectViewport, projectSizeResolver, readDesignProject, type DesignProject, type ProjectSurface, type ProjectTransition, type Viewport } from "../../design-project.cjs";
+import { annotation, projectSpacePath, projectViewport, resolveProjectViewport, projectSizeResolver, readDesignProject, type DesignProject, type ProjectSurface, type ProjectTransition, type Viewport } from "@lonyi/lloom-project";
 
 export { annotation };
 export const configName = "lloom.design.json";
@@ -83,6 +83,10 @@ export function indexProject(files: ProjectFiles, source: string, conditions?: D
   const boards = new Map<string, Artboard>();
   const sizes = new Map<string, DocumentOptions>();
   const resolveImport: NonNullable<DocumentOptions["resolveImport"]> = (path, importer) => {
+    if (path.startsWith("@lonyi/lloom-ui/")) {
+      const source = files.libraries?.get(path);
+      if (source !== undefined) return { id: assetId(path), source };
+    }
     if (!/^\.\.?\//.test(path)) return;
     const id = new URL(path, importer).href;
     if (!id.startsWith(base)) return;

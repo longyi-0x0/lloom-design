@@ -1,7 +1,7 @@
 import { LloomEditor } from "./editor.js";
 import { startProject } from "./project-web.js";
 import "./styles.css";
-import { designDocuments, loadDesignDocument } from "../../design-documents.mjs";
+import { designDocuments, loadDesignDocument } from "./design-documents.mjs";
 
 const dirty = document.querySelector("#dirty");
 const status = document.querySelector("#error");

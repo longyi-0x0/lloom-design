@@ -5,7 +5,11 @@ import { build } from "esbuild";
 import { ignoredDirectory, isProjectFile, scanDesignProject } from "../src/gallery/project.js";
 
 async function scanDirectory(root) {
-  const files = [];
+  const files = await Promise.all(["gallery", "panel"].map(async name => {
+    const path = "@lonyi/lloom-ui/" + name + ".lloom";
+    const source = await readFile(new URL(import.meta.resolve(path)), "utf8");
+    return { path, source, dependency: true };
+  }));
   const diagnostics = [];
   async function visit(parts) {
     const directory = join(root, ...parts);
@@ -68,7 +72,7 @@ async function exportGallery(project, output) {
 
 const [project, output, ...extra] = process.argv.slice(2);
 if (!project || !output || extra.length || !/\.html?$/i.test(output)) {
-  console.error("用法：node apps/design/gallery/export.mjs <项目目录> <输出.html>");
+  console.error("用法：node gallery/export.mjs <项目目录> <输出.html>");
   process.exitCode = 1;
 } else {
   try {

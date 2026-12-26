@@ -1,4 +1,5 @@
 import { mountBrowserGallery } from "./browser-view.js";
+import { libraryDrawings } from "./library-drawings.js";
 import { ignoredDirectory, isProjectFile, scanDesignProject } from "./project.js";
 
 const input = document.createElement("input");
@@ -15,7 +16,7 @@ const conditions = Object.fromEntries(params.getAll("condition").flatMap(item =>
 }));
 
 async function loadProject(entries) {
-  const files = [];
+  const files = [...libraryDrawings];
   const errors = [];
   for (const [path, source] of entries) {
     try {

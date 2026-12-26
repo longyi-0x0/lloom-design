@@ -1,5 +1,4 @@
-import gallerySource from "@lonyi/lloom-ui/gallery.lloom";
-import panelSource from "@lonyi/lloom-ui/panel.lloom";
+import { libraryDrawings } from "./gallery/library-drawings.js";
 import { LloomEditor } from "./editor.js";
 import { configName, type ArtboardContent, type ProjectFiles } from "./project-data.js";
 import { editProjectConfig } from "./project-config.js";
@@ -24,13 +23,10 @@ function download(source: string, name: string, type: string) {
 
 export async function startProject(root: HTMLElement, fileControls: HTMLElement) {
   const trails = new URLSearchParams(location.search).get("example") === "trails";
-  const example = new URL(trails ? "../../examples/design-project/" : "../../examples/wave/", document.baseURI);
+  const example = new URL(trails ? "../examples/design-project/" : "../examples/wave/", import.meta.url);
   const path = trails ? "trails.lloom" : "application.lloom";
   const [config, artwork] = await Promise.all([configName, path].map(name => fetchText(new URL(name, example))));
-  const libraries = new Map([
-    ["packages/ui/docs/gallery.lloom", gallerySource],
-    ["packages/ui/docs/panel.lloom", panelSource],
-  ]);
+  const libraries = new Map(libraryDrawings.map(({ path, source }) => [path, source]));
   let files: ProjectFiles = { libraries, sources: new Map([[path, artwork]]), overlays: new Map() };
   let activeConfig = config;
   let modified = false;

@@ -1,13 +1,18 @@
 {
-  "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "rootDir": "..",
-    "outDir": "dist",
+    "module": "NodeNext",
+    "target": "ES2022",
     "lib": [
-      "ES2023", "ES2024.String",
+      "ES2023",
+      "ES2024.String",
       "DOM",
       "DOM.Iterable"
-    ]
+    ],
+    "strict": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "src",
+    "outDir": "dist"
   },
   "include": [
     "src/**/*.ts",

@@ -1,6 +1,6 @@
 # Design 全局约定
 
-从[设计稿索引](../README.md#产品设计稿)找组件。画面和状态切换见对应的 `.lloom`，操作结果、布局和数据要求见声明旁的[约束注解](../../../docs/annotations.md#约束注解)。以下是跨页面的设计约定。实际实现范围见[验证记录](../../../docs/wiki/design-handoff.md)。
+从[设计稿索引](../README.md#产品设计稿)找组件。画面和状态切换见对应的 `.lloom`，操作结果、布局和数据要求见声明旁的[约束注解](https://github.com/longyi-0x0/lloom-lang/blob/main/docs/annotations.md#约束注解)。以下是跨页面的设计约定。实际实现范围见[验证记录](https://github.com/longyi-0x0/lloom/blob/f43c13b1549ea2258d3e807ff6643689e841f0c1/docs/wiki/design-handoff.md)。
 
 ## 页面与空间
 
@@ -51,7 +51,7 @@ Tour 用于视觉对照。宿主操作从对应画板走查。移动端以 390 �
 - 俯瞰与 3D 共用左侧状态刻度、图层树和右侧预览状态。选择刻度保留当前视图，并同步更新图层栈和右侧状态。点状态机节点进入该状态的俯瞰。状态机标出初态，也显示没有转换的状态。没有具名状态的页面用一条刻度表示普通图层合成结果。
 - 桌面基准为 1440 × 900。宿主按可用空间选择[紧凑布局](desktop/workspace.lloom)，保持设计内容的尺寸与状态。所有画布操作提供菜单或键盘入口，焦点可见，关闭弹窗后焦点回到触发点。按钮标明动作，状态同时用文字与图形区分。
 - 导出时明确版本、状态、尺寸、格式和路径。导出不应用草稿。移动或删除页面、修改引用前先展示受影响的页面和流程。
-- [Wave 示例工程](../../../examples/wave/lloom.design.json)的 8 页在桌面端三个空间组成 11 张画板。新建向导用四页起步稿，[共享组件](lib/wave.lloom)另有审阅用的唱片提案。
+- [Wave 示例工程](../examples/wave/lloom.design.json)的 8 页在桌面端三个空间组成 11 张画板。新建向导用四页起步稿，[共享组件](lib/wave.lloom)另有审阅用的唱片提案。
 
 ## 任务与版本
 
@@ -92,4 +92,4 @@ Codex 全局入口保留最近工程、全景、画布和流程预演。打开�
 
 在「对话预览」空间直接打开「独立试稿」或「组合预览」，分别走查源码复制与另存、组合源码与全屏封面对照。[文件查看器](codex/file.lloom)与[全局入口](codex/project.lloom)各自独立。
 
-[宿主示例](codex/examples.lloom)中的清单、技能描述和结果由插件提供，布局由宿主控制。图片附件不可交互。[网页预览](codex/browser.lloom)单独走查。预设状态不代表已接入消息发送、文件授权、剪贴板、Git 或截图服务。能力依据和验证范围见[插槽记录](../../../docs/wiki/codex-plugin-slots.md)。
+[宿主示例](codex/examples.lloom)中的清单、技能描述和结果由插件提供，布局由宿主控制。图片附件不可交互。[网页预览](codex/browser.lloom)单独走查。预设状态不代表已接入消息发送、文件授权、剪贴板、Git 或截图服务。能力依据和验证范围见[插槽记录](https://github.com/longyi-0x0/lloom/blob/f43c13b1549ea2258d3e807ff6643689e841f0c1/docs/wiki/codex-plugin-slots.md)。

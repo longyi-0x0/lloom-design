@@ -1,5 +1,5 @@
 import { isRegionFile, scanProject } from "@lonyi/lloom-ui/gallery-catalog";
-import { projectSizeResolver, readDesignProject } from "../../../design-project.cjs";
+import { projectSizeResolver, readDesignProject } from "@lonyi/lloom-project";
 
 const configName = "lloom.design.json";
 export const ignoredDirectory = name => name === ".git" || name === "node_modules";
@@ -18,7 +18,10 @@ export function scanDesignProject(files, diagnostics = [], options = {}) {
     }
   }
   const missingSize = projectSizeResolver();
+  const imports = new Map(files.filter(file => file.dependency && file.path.startsWith("@lonyi/lloom-ui/"))
+    .map(file => [file.path, file.path]));
   return scanProject(files, errors, {
+    imports,
     ...options,
     resolveRegionSize(region, path) {
       const parts = path.split("/");

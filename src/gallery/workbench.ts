@@ -1,4 +1,4 @@
-import { readDesignProject } from "../../../design-project.cjs";
+import { readDesignProject } from "@lonyi/lloom-project";
 import type { SourceRegion } from "@lonyi/lloom-core";
 import type { GalleryFile } from "@lonyi/lloom-ui/gallery-catalog";
 import type { ProjectFiles } from "../project-data.js";

@@ -22,25 +22,25 @@ lloom Design 把画布、手动编辑和 Agent 审阅放在同一个工作区。
 
 ### 一次修改在哪里完成
 
-以「把选中的封面改成黑胶唱片」为例，两端计划复用同一套 TypeScript Agent 内核和 [lloom 工具契约](../../packages/tools/README.md)。Agent 根据选区和版本生成草稿，检查受影响的状态，展示原稿与提案。用户确认后，负责保存的宿主重新核对版本。若期间有其他修改，先解决冲突。
+以「把选中的封面改成黑胶唱片」为例，两端计划复用同一套 TypeScript Agent 内核和 [lloom 工具契约](https://github.com/longyi-0x0/lloom-sdk/blob/main/packages/tools/README.md)。Agent 根据选区和版本生成草稿，检查受影响的状态，展示原稿与提案。用户确认后，负责保存的宿主重新核对版本。若期间有其他修改，先解决冲突。
 
 - **桌面版**在本机读取工程、执行工具、渲染预览和写回磁盘。即使选择官方模型，网关也只负责推理请求，文件写入权始终由桌面宿主管理。
 - **网页版**按需取得当前画板及其依赖，在浏览器中渲染和交互。手动修改同步到云端。Agent 直接在云端工程上生成独立草稿，浏览器接收进度和差异，无需下载整个工程或手动上传修改。关闭页面后任务可以继续，重新打开后可接着审阅。只有确认应用后，服务端才将提案写入工程。
 
 ## 运行浏览器编辑器
 
-从仓库根目录运行 `pnpm run build` 并按[根 README](../../README.md#在浏览器预览)启动静态服务器。打开 [Design](http://127.0.0.1:4173/apps/design/) 即可查看 Wave。也可打开[单文件编辑器](index.html?document=panel)、[编辑器设计稿](index.html?document=design)或 [Gallery 设计稿](index.html?document=gallery)。
+在独立仓库根执行 `pnpm install --frozen-lockfile` 和 `pnpm run build`，然后用 `python3 -m http.server 4173` 启动静态服务器。打开 [Design](http://127.0.0.1:4173/) 查看 Wave。也可打开[单文件编辑器](index.html?document=panel)、[编辑器设计稿](index.html?document=design)或 [Gallery 设计稿](index.html?document=gallery)。
 
 | 工程 | 目录 | 用途 |
 | --- | --- | --- |
 | [Design](lloom.design.json) | `apps/design/` | 产品走查、桌面与插件设计稿 |
-| [Wave](../../examples/wave/lloom.design.json) | `examples/wave/` | 浏览器默认示例，包含音乐应用的页面、空间和流程 |
+| [Wave](examples/wave/lloom.design.json) | `examples/wave/` | 浏览器默认示例，包含音乐应用的页面、空间和流程 |
 
 ## 产品设计稿
 
 [公共组件](docs/lib/studio.lloom)放在 `docs/lib/`。五个外壳分别放在 `desktop/`、`web/`、`mobile/`、`codex/`、`vscode/`。见[组件与宿主分工](docs/README.md#组件与宿主分工)。
 
-**[打开产品走查稿](docs/index.lloom)** · [全局约定](docs/README.md) · [桌面与插件架构](../../docs/plan/design-desktop.md)
+**[打开产品走查稿](docs/index.lloom)** · [全局约定](docs/README.md) · [桌面与插件架构](https://github.com/longyi-0x0/lloom/blob/f43c13b1549ea2258d3e807ff6643689e841f0c1/docs/plan/design-desktop.md)
 
 在 Wave 工程中选中正在播放页的方形封面，要求“试试黑胶唱片的效果。保留橙色，不要动歌名和底部控件。”设计师先看原稿和唱片版，再看三个播放状态，最后决定是否应用。整个过程在一个窗口内完成。
 
@@ -88,14 +88,14 @@ lloom Design 把画布、手动编辑和 Agent 审阅放在同一个工作区。
 
 ### 宿主和插槽
 
-[工程模型](../../docs/design-project.md)将页面和呈现空间分开。按页面对比同一功能的画板，按平台查看各空间里的页面。平台由产品划分，设备预设只提供几何和外观。紧凑桌面是主窗口的布局样例。
+[工程模型](https://github.com/longyi-0x0/lloom/blob/f43c13b1549ea2258d3e807ff6643689e841f0c1/docs/design-project.md)将页面和呈现空间分开。按页面对比同一功能的画板，按平台查看各空间里的页面。平台由产品划分，设备预设只提供几何和外观。紧凑桌面是主窗口的布局样例。
 
 | 平台 | 界面空间 |
 | --- | --- |
 | 桌面端 | 主窗口 |
 | 网页端 | 主页面 |
 | 移动端 | 页面列表与预览，390 × 844 |
-| Codex | 对话预览、文件查看器和全局入口。宿主操作与插件内容按 [插槽说明](../../docs/wiki/codex-plugin-slots.md)分开，实际接入待验证。 |
+| Codex | 对话预览、文件查看器和全局入口。宿主操作与插件内容按 [插槽说明](https://github.com/longyi-0x0/lloom/blob/f43c13b1549ea2258d3e807ff6643689e841f0c1/docs/wiki/codex-plugin-slots.md)分开，实际接入待验证。 |
 | VS Code | 编辑器 Webview（全景、单文件） |
 
 从 [index.lloom](docs/index.lloom) 的 Navigation.Design 查看多平台导航，Tasks.Project_Platform 查看完整工作区，Tasks.Settings_Platforms 查看配置。单个空间中的多个视口合成同一页画板。审阅、只读等行为在画板内切换状态。
@@ -107,22 +107,22 @@ lloom Design 把画布、手动编辑和 Agent 审阅放在同一个工作区。
 在已构建的仓库根目录执行。入口按走查场景组织。CLI 按首个 Region 检查可达性，独立走查和独立画板可能提示“入口未引用”。
 
 ```sh
-node apps/cli/cli.cjs check apps/design/docs/index.lloom
-node apps/cli/cli.cjs render apps/design/docs/lib/design.lloom --target Design --state Review > /tmp/design-review.svg
-node apps/cli/cli.cjs render apps/design/docs/codex/examples.lloom --target Conversation --state Options > /tmp/design-options.svg
+lloom check docs/index.lloom
+lloom render docs/lib/design.lloom --target Design --state Review > /tmp/design-review.svg
+lloom render docs/codex/examples.lloom --target Conversation --state Options > /tmp/design-options.svg
 ```
 
-新状态在所属源文件中维护。跨宿主共用的交互先定义在桌面稿，再给空间受限或权限不同的宿主补稿。搭建窗口时遵循 [lloom 语言设计原则](../../docs/language-design.md)，应用功能留在宿主层。
+新状态在所属源文件中维护。跨宿主共用的交互先定义在桌面稿，再给空间受限或权限不同的宿主补稿。搭建窗口时遵循 [lloom 语言设计原则](https://github.com/longyi-0x0/lloom-lang/blob/main/docs/language-design.md)，应用功能留在宿主层。
 
 ## 浏览器编辑器操作
 
 以下描述当前开发预览。统一设计稿中的账号、工作区布局和 Agent 状态用于后续实现。
 
-画板旋转交互和 SVG 图像使用 [lloom UI](../../packages/ui/README.md)。
+画板旋转交互和 SVG 图像使用 [lloom UI](https://github.com/longyi-0x0/lloom-ui/blob/main/README.md)。
 
 ### 画布视窗与条件选择
 
-打开[画布示例](index.html?document=variants)，在画布上方将 `theme` 切换为「夜色」，再将 `corners` 切换为「直角」。每个[条件注解](../../docs/annotations.md#条件注解)名称生成一个下拉框。切到手机后保留已有选择和同名状态。示例中的桌面和手机来自同一 `@page` 的两个普通 `@viewport` 版本。切换预览不会修改源码。
+打开[画布示例](index.html?document=variants)，在画布上方将 `theme` 切换为「夜色」，再将 `corners` 切换为「直角」。每个[条件注解](https://github.com/longyi-0x0/lloom-lang/blob/main/docs/annotations.md#条件注解)名称生成一个下拉框。切到手机后保留已有选择和同名状态。示例中的桌面和手机来自同一 `@page` 的两个普通 `@viewport` 版本。切换预览不会修改源码。
 
 ### 应用总览
 
@@ -140,15 +140,15 @@ node apps/cli/cli.cjs render apps/design/docs/codex/examples.lloom --target Conv
 
 ### 当前预览的画布尺寸
 
-工程根目录的 `lloom.design.json` 在每个平台下定义空间。平台使用 `surface` 时，页面写 `@viewport("平台名")`。平台使用 `surfaces` 时，页面写 `@viewport("平台名/空间名")`。使用 `viewports` 时，在路径末尾加上 `/视口名`。每个视口使用局部坐标绘制。 [配置视口](../../docs/design-project.md#配置视口)
+工程根目录的 `lloom.design.json` 在每个平台下定义空间。平台使用 `surface` 时，页面写 `@viewport("平台名")`。平台使用 `surfaces` 时，页面写 `@viewport("平台名/空间名")`。使用 `viewports` 时，在路径末尾加上 `/视口名`。每个视口使用局部坐标绘制。 [配置视口](https://github.com/longyi-0x0/lloom/blob/f43c13b1549ea2258d3e807ff6643689e841f0c1/docs/design-project.md#配置视口)
 
-浏览器可直接打开 VS Code 的[工程画布稿](index.html?document=vscode)和[单文件画廊稿](index.html?document=vscode-gallery)。画廊样例取自 [panel.lloom](../../packages/ui/docs/panel.lloom)，在工程内保留[独立副本](docs/lib/panel.lloom)。
+浏览器可直接打开 VS Code 的[工程画布稿](index.html?document=vscode)和[单文件画廊稿](index.html?document=vscode-gallery)。画廊样例取自 [panel.lloom](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/panel.lloom)，在工程内保留[独立副本](docs/lib/panel.lloom)。
 
 ### 单文件视图
 
-在[工作区稿](../../packages/ui/docs/editor.lloom)选择 `Editor`。这组 1200 × 736 的画面保留单文件查看、图层与对象编辑流程。
+在[工作区稿](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/editor.lloom)选择 `Editor`。这组 1200 × 736 的画面保留单文件查看、图层与对象编辑流程。
 
-页面目录、项目入口和视窗版本的 `@page` / `@viewport` / `@entry` 写法见[注解与项目索引](../../docs/annotations.md)。
+页面目录、项目入口和视窗版本的 `@page` / `@viewport` / `@entry` 写法见[注解与项目索引](https://github.com/longyi-0x0/lloom-lang/blob/main/docs/annotations.md)。
 
 | 状态 | 界面 |
 | --- | --- |
@@ -167,13 +167,13 @@ node apps/cli/cli.cjs render apps/design/docs/codex/examples.lloom --target Conv
 也可以用 CLI 验证并导出默认画面。
 
 ```sh
-node apps/cli/cli.cjs check apps/design/docs/index.lloom
-node apps/cli/cli.cjs render apps/design/docs/index.lloom > lloom.svg
+lloom check docs/index.lloom
+lloom render docs/index.lloom > lloom.svg
 ```
 
 ### 状态对照与图层检查
 
-在 [工作区稿](../../packages/ui/docs/editor.lloom) 选择 `Review`。画面取自[山间漫步](../../examples/canvas-variants.lloom)的晨光、圆角版本。下面用桌面状态 ID 说明操作，手机对应的 ID 以 `Phone` 开头。
+在 [工作区稿](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/editor.lloom) 选择 `Review`。画面取自[山间漫步](examples/canvas-variants.lloom)的晨光、圆角版本。下面用桌面状态 ID 说明操作，手机对应的 ID 以 `Phone` 开头。
 
 | 操作 | 目标画面 | 交互规则 |
 | --- | --- | --- |
@@ -193,4 +193,4 @@ node apps/cli/cli.cjs render apps/design/docs/index.lloom > lloom.svg
 
 ## Web 画廊
 
-[独立画廊入口](gallery/index.html)支持选取目录、重扫和深链。可用 `node apps/design/gallery/export.mjs <项目目录> <输出.html>` 导出纯设计目录。实现的运行与对照见[逐组件验收](../../docs/gallery/preview.md)。
+[独立画廊入口](gallery/index.html)支持选取目录、重扫和深链。可用 `node gallery/export.mjs <项目目录> <输出.html>` 导出纯设计目录。实现的运行与对照见[逐组件验收](https://github.com/longyi-0x0/lloom-preview/blob/main/docs/gallery/preview.md)。

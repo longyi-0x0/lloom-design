@@ -1,6 +1,6 @@
 import { readDocument } from "@lonyi/lloom-core";
 import { renderPlan } from "@lonyi/lloom-renderer-svg";
-import { designDocuments, loadDesignDocument } from "../../../design-documents.mjs";
+import { designDocuments, loadDesignDocument } from "../design-documents.mjs";
 
 const stateList = document.querySelector("select");
 const preview = document.querySelector("img");
