@@ -30,6 +30,12 @@ export async function startProject(root: HTMLElement, fileControls: HTMLElement)
   let files: ProjectFiles = { libraries, sources: new Map([[path, artwork]]), overlays: new Map() };
   let activeConfig = config;
   let modified = false;
+  let downloadedSources = new Map(files.sources);
+  let downloadedConfig = config;
+  const updateModified = () => {
+    modified = activeConfig !== downloadedConfig || downloadedSources.size !== files.sources.size ||
+      [...files.sources].some(([name, source]) => downloadedSources.get(name) !== source);
+  };
   fileControls.hidden = true;
   const project = mountProject(root, files, config, {
     gallery: input => openProjectGallery(root, project.view, input),
@@ -37,20 +43,33 @@ export async function startProject(root: HTMLElement, fileControls: HTMLElement)
     async createPage(path, source) {
       files.sources.set(path, source);
       download(source, path, "text/plain;charset=utf-8");
+      downloadedSources.set(path, source);
+      updateModified();
       project.refresh(files, activeConfig);
     },
-    configure: ({ files, config, apply }) => ({
+    configure: ({ files: currentFiles, config, apply }) => ({
       label: "编辑工程配置",
-      run: openDirectory => editProjectConfig(project.view, files, config, {
+      run: openDirectory => editProjectConfig(project.view, currentFiles, config, {
         openDirectory,
         label: "应用到画布",
         validMessage: "配置有效，应用后仅更新当前画布。",
-        download: draft => download(draft, configName, "application/json"),
+        download: draft => {
+          download(draft, configName, "application/json");
+          downloadedConfig = draft;
+          updateModified();
+        },
         apply(nextFiles, draft, directoryConfig) {
-          files = { ...nextFiles, libraries };
-          modified = directoryConfig === undefined ? modified || draft !== activeConfig : draft !== directoryConfig;
+          if (directoryConfig !== undefined && modified && !window.confirm("当前工程有未下载的修改，仍要切换工程吗？"))
+            throw new Error("已取消切换工程。");
+          const updatedFiles = { ...nextFiles, libraries };
+          apply(updatedFiles, draft);
+          files = updatedFiles;
           activeConfig = draft;
-          apply(files, draft);
+          if (directoryConfig !== undefined) {
+            downloadedSources = new Map(files.sources);
+            downloadedConfig = draft;
+          }
+          updateModified();
         },
         onClose: () => project.view.querySelector<HTMLElement>(openDirectory ? ".application-open" : ".application-config")?.focus(),
       }),
@@ -72,11 +91,16 @@ export async function startProject(root: HTMLElement, fileControls: HTMLElement)
     const open = fileControls.querySelector<HTMLButtonElement>("#open")!;
     const save = fileControls.querySelector<HTMLButtonElement>("#download")!;
     open.hidden = true;
-    save.onclick = () => download(files.sources.get(path)!, path.split("/").at(-1)!, "text/plain;charset=utf-8");
+    save.onclick = () => {
+      const current = files.sources.get(path)!;
+      download(current, path.split("/").at(-1)!, "text/plain;charset=utf-8");
+      downloadedSources.set(path, current);
+      updateModified();
+    };
     const editor = new LloomEditor(editorRoot, source, {
       fileControls,
       documentOptions: project.documentOptions(path),
-      onChange(next) { modified ||= next !== files.sources.get(path); files.sources.set(path, next); },
+      onChange(next) { files.sources.set(path, next); updateModified(); },
       onError(error) { fileControls.querySelector("#error")!.textContent = error.message; },
       onProject() {
         editor.destroy();
