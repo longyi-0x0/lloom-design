@@ -1,6 +1,6 @@
-import { C, Mark } from "@lonyi/lloom-ui/theme.lloom"
-import { Discover, Album, Player, Queue, Cover0, Cover1, Cover2, Cover3 } from "@lonyi/lloom-ui/wave.lloom"
-import { Window, WindowControls } from "@lonyi/lloom-ui/shell.lloom"
+import { C, Mark } from "@lonyi/lloom-ui/docs/components/theme.lloom"
+import { Discover, Album, Player, Queue, Cover0, Cover1, Cover2, Cover3 } from "@lonyi/lloom-ui/docs/pages/wave.lloom"
+import { Window, WindowControls } from "@lonyi/lloom-ui/docs/pages/shell.lloom"
 
 @gallery("Design")
 @entry

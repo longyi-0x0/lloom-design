@@ -23,19 +23,19 @@ node gallery/export.mjs <项目目录> <输出.html>
 
 ## 设计稿
 
-[应用入口稿](../docs/web/gallery.lloom) 导入 [画廊组件设计稿](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/gallery.lloom)，加上本地项目操作和扫描提示，组成 30 个 1200 × 760 的静态界面状态，包含从工作台进入工程画廊。图中九个组件使用真实的 Region 定义和 [`@gallery` 注解](https://github.com/longyi-0x0/lloom/blob/f43c13b1549ea2258d3e807ff6643689e841f0c1/docs/annotations.md#画廊注解)。
+[应用入口稿](../docs/web/gallery.lloom) 导入 [画廊组件设计稿](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/pages/gallery.lloom)，加上本地项目操作和扫描提示，组成 30 个 1200 × 760 的静态界面状态，包含从工作台进入工程画廊。图中九个组件使用真实的 Region 定义和 [`@gallery` 注解](https://github.com/longyi-0x0/lloom/blob/f43c13b1549ea2258d3e807ff6643689e841f0c1/docs/annotations.md#画廊注解)。
 
-可通过[状态选择器](http://127.0.0.1:4173/gallery/design-preview.html)查看设计稿，也可以[在 Design 中打开](../index.html?document=gallery)。浏览器预览和 CLI 会解析应用稿以及 UI 包公开的设计稿。在 Gallery 中扫描设计稿时，选择仓库根目录，画廊会读取应用稿，并加载 UI 包公开的 [发布面板示例](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/panel.lloom)。
+可通过[状态选择器](http://127.0.0.1:4173/gallery/design-preview.html)查看设计稿，也可以[在 Design 中打开](../index.html?document=gallery)。浏览器预览和 CLI 会解析应用稿以及 UI 包公开的设计稿。在 Gallery 中扫描设计稿时，选择仓库根目录，画廊会读取应用稿，并加载 UI 包公开的 [发布面板示例](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/components/panel.lloom)。
 
 ### 组件目录示例
 
 | 注解 | 画面中的组件 | 定义位置 |
 | --- | --- | --- |
-| `@gallery` | 发布面板、面板标题、操作栏 | [panel.lloom](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/panel.lloom) |
-| `@gallery("数据展示/图表")` | 构建趋势 | [panel.lloom](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/panel.lloom) |
-| `@gallery("数据展示")` | 指标卡片、Signal | [panel.lloom](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/panel.lloom) |
-| `@gallery("基础控件")` | 按钮、徽标 | [panel.lloom](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/panel.lloom) |
-| `@gallery("基础控件")` | 城市选择器 | [画廊组件设计稿](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/gallery.lloom) |
+| `@gallery` | 发布面板、面板标题、操作栏 | [panel.lloom](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/components/panel.lloom) |
+| `@gallery("数据展示/图表")` | 构建趋势 | [panel.lloom](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/components/panel.lloom) |
+| `@gallery("数据展示")` | 指标卡片、Signal | [panel.lloom](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/components/panel.lloom) |
+| `@gallery("基础控件")` | 按钮、徽标 | [panel.lloom](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/components/panel.lloom) |
+| `@gallery("基础控件")` | 城市选择器 | [画廊组件设计稿](https://github.com/longyi-0x0/lloom-ui/blob/main/docs/pages/gallery.lloom) |
 
 「未分组」汇总根目录组件，路径中没有这一段。粉色文件夹表示子分组，淡紫色空心菱形表示组件，书签表示状态。
 

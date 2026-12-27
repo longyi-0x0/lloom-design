@@ -1,7 +1,7 @@
-import { Studio } from "@lonyi/lloom-ui/studio.lloom"
-import { Project } from "@lonyi/lloom-ui/project.lloom"
+import { Studio } from "@lonyi/lloom-ui/docs/pages/studio.lloom"
+import { Project } from "@lonyi/lloom-ui/docs/pages/project.lloom"
 import { Design } from "../lib/design.lloom"
-import { Events } from "@lonyi/lloom-ui/events.lloom"
+import { Events } from "@lonyi/lloom-ui/docs/pages/events.lloom"
 
 @gallery("Design")
 @page("工作区/全景")

@@ -1,4 +1,4 @@
-import { Browse, Catalog, Color, Control, Notice, RegionPage } from "@lonyi/lloom-ui/gallery.lloom"
+import { Browse, Catalog, Color, Control, Notice, RegionPage } from "@lonyi/lloom-ui/docs/pages/gallery.lloom"
 
 import { GalleryWorkbenchFooter } from "./gallery-workbench.lloom"
 

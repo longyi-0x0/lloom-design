@@ -5,12 +5,17 @@ import { build } from "esbuild";
 import { ignoredDirectory, isProjectFile, scanDesignProject } from "../src/gallery/project.js";
 
 async function scanDirectory(root) {
-  const library = dirname(fileURLToPath(import.meta.resolve("@lonyi/lloom-ui/gallery.lloom")));
-  const files = await Promise.all((await readdir(library)).filter(isProjectFile).map(async name => {
-    const path = "@lonyi/lloom-ui/" + name;
-    const source = await readFile(join(library, name), "utf8");
-    return { path, source, dependency: true };
-  }));
+  const library = dirname(dirname(fileURLToPath(import.meta.resolve("@lonyi/lloom-ui/docs/pages/gallery.lloom"))));
+  const libraryFiles = [];
+  for (const section of ["components", "pages"]) {
+    const directory = join(library, section);
+    for (const name of (await readdir(directory)).filter(isProjectFile)) {
+      const path = "@lonyi/lloom-ui/docs/" + section + "/" + name;
+      const source = await readFile(join(directory, name), "utf8");
+      libraryFiles.push({ path, source, dependency: true });
+    }
+  }
+  const files = libraryFiles;
   const diagnostics = [];
   async function visit(parts) {
     const directory = join(root, ...parts);

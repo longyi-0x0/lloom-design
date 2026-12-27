@@ -1,4 +1,4 @@
-import { C, Mark } from "@lonyi/lloom-ui/theme.lloom"
+import { C, Mark } from "@lonyi/lloom-ui/docs/components/theme.lloom"
 
 @behavior("放弃提案后保留任务记录。")
 @behavior("应用前遇到未保存的手动修改先展示冲突。")
