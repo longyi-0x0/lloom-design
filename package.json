@@ -20,7 +20,8 @@
     "@lonyi/lloom-project": "0.1.1"
   },
   "scripts": {
-    "build": "esbuild src/index.js gallery=src/gallery/index.js gallery-design-preview=src/gallery/design-preview.js --bundle --format=esm --target=es2024 --loader:.lloom=text --outdir=dist",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --dev",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "packageManager": "pnpm@10.34.10",

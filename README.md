@@ -29,7 +29,9 @@ lloom Design 把画布、手动编辑和 Agent 审阅放在同一个工作区。
 
 ## 运行浏览器编辑器
 
-在总工作区根执行 `pnpm install --frozen-lockfile` 和 `pnpm run build`。独立检出时，先构建 lloom-ui，再在 Design 仓库执行 `pnpm install --frozen-lockfile`、`pnpm link <lloom-ui 仓库路径>` 和 `pnpm run build`。在 Design 目录下用 `python3 -m http.server 4173` 启动静态服务器。打开 [Design](http://127.0.0.1:4173/) 查看 Wave。也可打开[单文件编辑器](index.html?document=panel)、[编辑器设计稿](index.html?document=design)或 [Gallery 设计稿](index.html?document=gallery)。
+首次在总工作区根执行 `pnpm install --frozen-lockfile` 和 `pnpm run build`。然后可在 Codex 项目顶部点击 **lloom Design Dev**，或在 Design 目录运行 `pnpm dev`。开发服务器会监听源码改动并重新构建。打开终端打印的地址查看 Wave，或在地址后加 `?document=panel`、`?document=design` 或 `?document=gallery` 切换设计稿。
+
+独立检出时，先构建 lloom-ui，再在 Design 仓库执行 `pnpm install --frozen-lockfile` 和 `pnpm link <lloom-ui 仓库路径>`，然后运行 `pnpm dev`。
 
 | 工程 | 目录 | 用途 |
 | --- | --- | --- |
