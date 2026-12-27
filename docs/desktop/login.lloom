@@ -1,6 +1,6 @@
 import { LoginForm } from "../lib/login.lloom"
-import { C } from "../lib/theme.lloom"
-import { WindowControls } from "../lib/shell.lloom"
+import { C } from "@lonyi/lloom-ui/theme.lloom"
+import { WindowControls } from "@lonyi/lloom-ui/shell.lloom"
 
 @gallery("Design")
 @page("开始/登录")

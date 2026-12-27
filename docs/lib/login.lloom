@@ -1,5 +1,5 @@
-import { C, Mark } from "./theme.lloom"
-import { Player, Record } from "./wave.lloom"
+import { C, Mark } from "@lonyi/lloom-ui/theme.lloom"
+import { Player, Record } from "@lonyi/lloom-ui/wave.lloom"
 
 /// 两端共用邮件登录，宿主决定是否允许跳过以及验证成功后的去向。
 region LoginForm "邮箱登录" (1440, 900) {

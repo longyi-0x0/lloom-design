@@ -1,8 +1,8 @@
-import { Choice, OffsetReport } from "../lib/controls.lloom"
-import { Shifted } from "../lib/proof.lloom"
-import { C, Mark } from "../lib/theme.lloom"
-import { Player, Discover, Album, Queue, Library, Likes, Recent, Search } from "../lib/wave.lloom"
-import { PageList, Playback } from "../lib/studio.lloom"
+import { Choice, OffsetReport } from "@lonyi/lloom-ui/controls.lloom"
+import { Shifted } from "@lonyi/lloom-ui/proof.lloom"
+import { C, Mark } from "@lonyi/lloom-ui/theme.lloom"
+import { Player, Discover, Album, Queue, Library, Likes, Recent, Search } from "@lonyi/lloom-ui/wave.lloom"
+import { PageList, Playback } from "@lonyi/lloom-ui/studio.lloom"
 
 /// 单手浏览时，页面列表和预览分屏显示。目标工程仍是 Wave 的桌面主窗口。
 @gallery("Design")

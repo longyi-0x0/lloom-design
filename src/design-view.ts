@@ -1,5 +1,5 @@
 import { createSceneCompiler, createSceneIndex, transformPoint, viewportMatrix } from "@lonyi/lloom-scene";
-import { mountArtwork } from "./artwork.js";
+import { mountArtwork } from "@lonyi/lloom-ui/artwork";
 import { address, isInstance } from "@lonyi/lloom-core";
 import { stackedFrames } from "@lonyi/lloom-renderer-svg";
 import type { Document, Element, Layer, Operation, Rectangle } from "@lonyi/lloom-core";

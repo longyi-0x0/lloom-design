@@ -2,229 +2,212 @@
   "name": "Design",
   "platforms": {
     "桌面端": {
-      "surface": { "width": 1440, "height": 900 },
+      "surface": {
+        "width": 1440,
+        "height": 900
+      },
       "flows": [
         {
-          "from": { "page": "开始/首页" },
-          "to": { "page": "开始/登录" },
+          "from": {
+            "page": "开始/首页"
+          },
+          "to": {
+            "page": "开始/登录"
+          },
           "event": "openLogin",
           "label": "登录 lloom"
         },
         {
-          "from": { "page": "开始/登录" },
-          "to": { "page": "开始/首页" },
+          "from": {
+            "page": "开始/登录"
+          },
+          "to": {
+            "page": "开始/首页"
+          },
           "event": "skipLogin",
           "label": "暂不登录"
         },
         {
-          "from": { "page": "开始/登录" },
-          "to": { "page": "开始/首页" },
+          "from": {
+            "page": "开始/登录"
+          },
+          "to": {
+            "page": "开始/首页"
+          },
           "label": "验证成功，返回首页"
         },
         {
-          "from": { "page": "开始/首页" },
-          "to": { "page": "工作区/全景" },
+          "from": {
+            "page": "开始/首页"
+          },
+          "to": {
+            "page": "工作区/全景"
+          },
           "event": "openWave",
           "label": "打开 Wave"
         },
         {
-          "from": { "page": "开始/首页" },
-          "to": { "page": "工程/设置" },
+          "from": {
+            "page": "开始/首页"
+          },
+          "to": {
+            "page": "工程/设置"
+          },
           "label": "连接模型"
         },
         {
-          "from": { "page": "工作区/全景" },
-          "to": { "page": "工作区/画布" },
+          "from": {
+            "page": "工作区/全景"
+          },
+          "to": {
+            "page": "工作区/画布"
+          },
           "event": "openCanvas",
           "label": "打开当前页面画布"
         },
         {
-          "from": { "page": "工作区/全景" },
-          "to": { "page": "工作区/运行" },
+          "from": {
+            "page": "工作区/全景"
+          },
+          "to": {
+            "page": "工作区/运行"
+          },
           "label": "运行工程"
         },
         {
-          "from": { "page": "工作区/画布" },
-          "to": { "page": "工作区/全景" },
+          "from": {
+            "page": "工作区/画布"
+          },
+          "to": {
+            "page": "工作区/全景"
+          },
           "event": "openOverview",
           "label": "查看工程"
         },
         {
-          "from": { "page": "工作区/画布" },
-          "to": { "page": "工程/版本" },
+          "from": {
+            "page": "工作区/画布"
+          },
+          "to": {
+            "page": "工程/版本"
+          },
           "label": "查看版本记录"
         },
         {
-          "from": { "page": "工程/版本" },
-          "to": { "page": "工作区/画布" },
+          "from": {
+            "page": "工程/版本"
+          },
+          "to": {
+            "page": "工作区/画布"
+          },
           "label": "返回画布"
         },
         {
-          "from": { "page": "工程/设置" },
-          "to": { "page": "开始/首页" },
+          "from": {
+            "page": "工程/设置"
+          },
+          "to": {
+            "page": "开始/首页"
+          },
           "label": "完成"
         },
         {
-          "from": { "page": "工作区/运行" },
-          "to": { "page": "工作区/全景" },
+          "from": {
+            "page": "工作区/运行"
+          },
+          "to": {
+            "page": "工作区/全景"
+          },
           "label": "退出运行"
         }
       ]
     },
     "移动端": {
-      "surface": { "width": 390, "height": 844 }
+      "surface": {
+        "width": 390,
+        "height": 844
+      }
     },
     "网页端": {
       "surfaces": {
-        "工作台": { "width": 1440, "height": 900 },
-        "画廊": { "width": 1200, "height": 760 }
+        "工作台": {
+          "width": 1440,
+          "height": 900
+        },
+        "画廊": {
+          "width": 1200,
+          "height": 760
+        }
       },
       "flows": [
         {
-          "from": { "surface": "工作台", "page": "开始/登录" },
-          "to": { "surface": "工作台", "page": "工作区/全景" },
+          "from": {
+            "surface": "工作台",
+            "page": "开始/登录"
+          },
+          "to": {
+            "surface": "工作台",
+            "page": "工作区/全景"
+          },
           "label": "登录并打开 Wave"
         },
         {
-          "from": { "surface": "工作台", "page": "工作区/全景" },
-          "to": { "surface": "工作台", "page": "工作区/画布" },
+          "from": {
+            "surface": "工作台",
+            "page": "工作区/全景"
+          },
+          "to": {
+            "surface": "工作台",
+            "page": "工作区/画布"
+          },
           "event": "openCanvas",
           "label": "打开当前页面画布"
         },
         {
-          "from": { "surface": "工作台", "page": "工作区/画布" },
-          "to": { "surface": "工作台", "page": "工作区/全景" },
+          "from": {
+            "surface": "工作台",
+            "page": "工作区/画布"
+          },
+          "to": {
+            "surface": "工作台",
+            "page": "工作区/全景"
+          },
           "event": "openOverview",
           "label": "查看云端工程"
         },
         {
-          "from": { "surface": "工作台", "page": "工作区/全景" },
-          "to": { "surface": "工作台", "page": "开始/登录" },
+          "from": {
+            "surface": "工作台",
+            "page": "工作区/全景"
+          },
+          "to": {
+            "surface": "工作台",
+            "page": "开始/登录"
+          },
           "label": "退出登录"
         },
         {
-          "from": { "surface": "工作台", "page": "工作区/全景" },
-          "to": { "surface": "画廊", "page": "工作区/画廊" },
+          "from": {
+            "surface": "工作台",
+            "page": "工作区/全景"
+          },
+          "to": {
+            "surface": "画廊",
+            "page": "工作区/画廊"
+          },
           "label": "打开画廊"
         },
         {
-          "from": { "surface": "画廊", "page": "工作区/画廊" },
-          "to": { "surface": "工作台", "page": "工作区/全景" },
+          "from": {
+            "surface": "画廊",
+            "page": "工作区/画廊"
+          },
+          "to": {
+            "surface": "工作台",
+            "page": "工作区/全景"
+          },
           "event": "returnWorkbench",
           "label": "返回工作台"
-        }
-      ]
-    },
-    "Codex": {
-      "surfaces": {
-        "对话预览": {
-          "width": 808,
-          "height": 676,
-          "background": "./docs/codex/frames/conversation.svg",
-          "viewport": { "x": 48, "y": 156, "width": 712, "height": 404 }
-        },
-        "全屏预览": { "width": 808, "height": 676 },
-        "文件查看器": {
-          "width": 1500,
-          "height": 772,
-          "background": "./docs/codex/frames/file.svg",
-          "viewport": { "x": 400, "y": 52, "width": 1100, "height": 720 }
-        },
-        "全局入口": {
-          "width": 1312,
-          "height": 772,
-          "background": "./docs/codex/frames/global.svg",
-          "viewport": { "x": 212, "y": 52, "width": 1100, "height": 720 }
-        }
-      },
-      "flows": [
-        {
-          "from": { "surface": "对话预览", "page": "插件/工程引用" },
-          "to": { "surface": "对话预览", "page": "插件/多方案对比" },
-          "event": "openCoverSelection",
-          "label": "对比方案"
-        },
-        {
-          "from": { "surface": "对话预览", "page": "插件/多方案对比" },
-          "to": { "surface": "对话预览", "page": "插件/工程引用" },
-          "event": "viewProjectReference",
-          "label": "查看原稿"
-        },
-        {
-          "from": { "surface": "全局入口", "page": "工作区/评论" },
-          "to": { "surface": "全局入口", "page": "工作区/画布" },
-          "event": "finishComments",
-          "label": "退出评论"
-        },
-        {
-          "from": { "surface": "全局入口", "page": "工作区/评论" },
-          "to": { "surface": "全局入口", "page": "工作区/全景" },
-          "event": "commentsToOverview",
-          "label": "返回全景"
-        },
-        {
-          "from": { "surface": "全局入口", "page": "工作区/全景" },
-          "to": { "surface": "全局入口", "page": "工作区/画布" },
-          "event": "openCanvas",
-          "label": "画布"
-        },
-        {
-          "from": { "surface": "全局入口", "page": "工作区/全景" },
-          "to": { "surface": "全局入口", "page": "工作区/画廊" },
-          "event": "openGallery",
-          "label": "画廊"
-        },
-        {
-          "from": { "surface": "全局入口", "page": "工作区/画布" },
-          "to": { "surface": "全局入口", "page": "工作区/全景" },
-          "event": "openPlatform",
-          "label": "平台"
-        },
-        {
-          "from": { "surface": "全局入口", "page": "工作区/画布" },
-          "to": { "surface": "全局入口", "page": "工作区/画廊" },
-          "event": "openGallery",
-          "label": "画廊"
-        },
-        {
-          "from": { "surface": "全局入口", "page": "工作区/画廊" },
-          "to": { "surface": "全局入口", "page": "工作区/全景" },
-          "event": "openPlatform",
-          "label": "平台"
-        },
-        {
-          "from": { "surface": "全局入口", "page": "工作区/画廊" },
-          "to": { "surface": "全局入口", "page": "工作区/画布" },
-          "event": "openCanvas",
-          "label": "画布"
-        },
-        {
-          "from": { "surface": "全局入口", "page": "工作区/评论" },
-          "to": { "surface": "全局入口", "page": "工作区/画廊" },
-          "event": "openGallery",
-          "label": "画廊"
-        }
-      ]
-    },
-    "VS Code": {
-      "surface": {
-        "width": 1488,
-        "height": 976,
-        "background": "./docs/vscode/frames/editor.svg",
-        "viewport": { "x": 48, "y": 52, "width": 1440, "height": 900 }
-      },
-      "flows": [
-        {
-          "from": { "page": "工作区/全景" },
-          "to": { "page": "工作区/画布" },
-          "event": "openCanvas",
-          "label": "打开页面画布"
-        },
-        {
-          "from": { "page": "工作区/画布" },
-          "to": { "page": "工作区/全景" },
-          "event": "openOverview",
-          "label": "返回工程全景"
         }
       ]
     }

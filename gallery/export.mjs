@@ -1,13 +1,14 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
-import { basename, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { ignoredDirectory, isProjectFile, scanDesignProject } from "../src/gallery/project.js";
 
 async function scanDirectory(root) {
-  const files = await Promise.all(["gallery", "panel"].map(async name => {
-    const path = "@lonyi/lloom-ui/" + name + ".lloom";
-    const source = await readFile(new URL(import.meta.resolve(path)), "utf8");
+  const library = dirname(fileURLToPath(import.meta.resolve("@lonyi/lloom-ui/gallery.lloom")));
+  const files = await Promise.all((await readdir(library)).filter(isProjectFile).map(async name => {
+    const path = "@lonyi/lloom-ui/" + name;
+    const source = await readFile(join(library, name), "utf8");
     return { path, source, dependency: true };
   }));
   const diagnostics = [];

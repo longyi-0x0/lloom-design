@@ -1,5 +1,5 @@
 import { Design } from "../lib/design.lloom"
-import { Events } from "../lib/events.lloom"
+import { Events } from "@lonyi/lloom-ui/events.lloom"
 
 /// 同一张工作画板包含页面的观察方式、对象交互和设计任务。
 @gallery("Design")

@@ -1,16 +1,15 @@
 import { readDesignProject } from "@lonyi/lloom-project";
 import type { SourceRegion } from "@lonyi/lloom-core";
 import type { GalleryFile } from "@lonyi/lloom-ui/gallery-catalog";
-import type { ProjectFiles } from "../project-data.js";
-import type { GallerySelection } from "../project-view.js";
-import { action, append } from "../review.js";
+import type { ProjectFiles, ProjectGallerySelection } from "@lonyi/lloom-ui/project";
+import { action, append } from "@lonyi/lloom-ui/review";
 import { mountBrowserGallery } from "./browser-view.js";
 import { scanDesignProject } from "./project.js";
 import "./workbench.css";
 
 export function openProjectGallery(root: HTMLElement, workbench: HTMLElement, input: {
   files: ProjectFiles; config: string; conditions: Record<string, string>;
-  selection?: GallerySelection; from: HTMLElement;
+  selection?: ProjectGallerySelection; from: HTMLElement;
 }) {
   const { files, config, conditions, selection, from } = input;
   const source: GalleryFile[] = [...files.sources].map(([path, source]) => ({ path, source }));

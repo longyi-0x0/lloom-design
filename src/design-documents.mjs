@@ -2,55 +2,82 @@ import { projectSizeResolver, readDesignProject } from "@lonyi/lloom-project";
 import { libraryDrawings } from "./gallery/library-drawings.js";
 
 const repository = new URL("../", import.meta.url);
-const sharedDrawings = new Map(libraryDrawings.map(({ path, source }) => [path, source]));
+const uiDocs = new URL("../../packages/lloom-ui/docs/", repository);
+const codexDocs = new URL("../lloom-codex/docs/", repository);
+const vscodeDocs = new URL("../lloom-vscode/docs/", repository);
+const uiFile = name => new URL(name + ".lloom", uiDocs);
+const designFiles = (...names) => names.map(name => new URL("docs/" + name + ".lloom", repository));
+const codexFiles = (...names) => names.map(name => new URL(name + ".lloom", codexDocs));
+const library = new Map(libraryDrawings.map(({ path, source }) => [
+  new URL(path.slice("@lonyi/lloom-ui/".length), uiDocs).href, source,
+]));
 
 export const designDocuments = {
   variants: new URL("examples/canvas-variants.lloom", repository),
-  panel: new URL("@lonyi/lloom-ui/panel.lloom", repository),
-  vscode: new URL("docs/vscode/project.lloom", repository),
-  "vscode-gallery": new URL("docs/vscode/file.lloom", repository),
-  application: new URL("docs/lib/project.lloom", repository),
+  panel: uiFile("panel"),
+  vscode: new URL("project.lloom", vscodeDocs),
+  "vscode-gallery": new URL("file.lloom", vscodeDocs),
+  application: uiFile("project"),
   design: new URL("docs/index.lloom", repository),
   gallery: new URL("docs/web/gallery.lloom", repository),
 };
 
-const designFiles = (...names) => names.map(name => new URL(name + ".lloom", designDocuments.design));
-const shared = designFiles("lib/theme", "lib/navigation", "lib/controls", "lib/shell", "lib/wave");
-const studio = designFiles("lib/studio", "lib/proof");
+const shared = ["controls", "navigation", "shell", "theme", "wave"].map(uiFile);
+const studio = ["proof", "studio"].map(uiFile);
 const dependencies = new Map([
-  [designDocuments.vscode.href, [...studio, ...designFiles("lib/wave", "lib/theme", "lib/navigation", "lib/controls")]],
-  [designDocuments["vscode-gallery"].href, designFiles("lib/panel")],
+  [designDocuments.vscode.href, [...shared, ...studio]],
+  [designDocuments["vscode-gallery"].href, [designDocuments.panel]],
   [designDocuments.application.href, shared],
-  [designDocuments.design.href, [...shared, designDocuments.application, designDocuments.vscode, designDocuments["vscode-gallery"],
-    ...studio, ...designFiles("lib/panel", "lib/events", "mobile/project", "desktop/project", "lib/design", "desktop/start", "lib/login", "desktop/login", "web/login", "codex/examples", "codex/browser", "codex/inline", "codex/cards", "codex/file", "codex/project", "lib/covers", "desktop/workspace", "web/project")]],
-  [designDocuments.gallery.href, [new URL("@lonyi/lloom-ui/gallery.lloom", repository), designDocuments.panel, ...designFiles("web/gallery-workbench")]],
+  [designDocuments.design.href, [
+    ...shared, ...studio, uiFile("events"), designDocuments.application, designDocuments.panel,
+    designDocuments.vscode, designDocuments["vscode-gallery"],
+    ...codexFiles("browser", "cards", "covers", "examples", "file", "gallery", "inline", "project"),
+    ...designFiles("mobile/project", "desktop/project", "desktop/start", "desktop/login", "desktop/workspace",
+      "web/login", "web/project", "lib/design", "lib/login", "lib/tasks"),
+  ]],
+  [designDocuments.gallery.href, [uiFile("gallery"), designDocuments.panel, ...designFiles("web/gallery-workbench")]],
 ]);
+const missingSize = projectSizeResolver();
+
+function projectRoot(url) {
+  if (url.href.startsWith(uiDocs.href) || url.pathname.endsWith("/examples/canvas-variants.lloom")) return;
+  return [codexDocs, vscodeDocs, repository].find(root => url.href.startsWith(root.href));
+}
 
 async function readSource(url) {
-  for (const [specifier, source] of sharedDrawings) {
-    if (new URL(specifier, repository).href === url.href) return source;
-  }
+  const source = library.get(url.href);
+  if (source !== undefined) return source;
   const response = await fetch(url);
   if (!response.ok) throw new Error("无法读取 " + url.pathname);
   return response.text();
 }
 
 export async function loadDesignDocument(url, localSource) {
-  const needsProject = [designDocuments.design, designDocuments.vscode, designDocuments["vscode-gallery"], designDocuments.gallery]
-    .some(file => url.href === file.href);
-  const [config, source, ...imports] = await Promise.all([
-    needsProject ? readSource(new URL("lloom.design.json", repository)) : undefined,
+  const files = dependencies.get(url.href) ?? [];
+  const roots = new Set([url, ...files].map(projectRoot).filter(Boolean));
+  const [source, imports, configs] = await Promise.all([
     localSource ?? readSource(url),
-    ...(dependencies.get(url.href) ?? []).map(async file => ({ id: file.href, source: await readSource(file) })),
+    Promise.all(files.map(async file => [file.href, { id: file.href, source: await readSource(file) }])),
+    Promise.all([...roots].map(async root => {
+      const config = readDesignProject(await readSource(new URL("lloom.design.json", root)));
+      return [root, projectSizeResolver(config.platforms)];
+    })),
   ]);
-  const byId = new Map(imports.map(file => [file.id, file]));
+  const byId = new Map(imports);
+  const sizes = new Map(configs);
   return {
     source,
     options: {
       id: url.href,
-      resolveRegionSize: config === undefined ? undefined : projectSizeResolver(readDesignProject(config).platforms),
+      resolveRegionSize(region, importer) {
+        const root = projectRoot(new URL(importer ?? url.href));
+        return (sizes.get(root) ?? missingSize)(region);
+      },
       resolveImport(specifier, importer) {
-        const id = sharedDrawings.has(specifier) ? new URL(specifier, repository) : new URL(specifier, importer);
+        const alias = "@lonyi/lloom-ui/";
+        const id = specifier.startsWith(alias)
+          ? new URL(specifier.slice(alias.length), uiDocs)
+          : new URL(specifier, importer);
         return byId.get(id.href);
       },
     },

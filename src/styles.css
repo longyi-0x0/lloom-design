@@ -3,5 +3,5 @@
 @import "./editor.css";
 @import "./design-view.css";
 @import "./workspace.css";
-@import "./project.css";
-@import "./page-workspace.css";
+@import "@lonyi/lloom-ui/project.css";
+@import "@lonyi/lloom-ui/page-workspace.css";

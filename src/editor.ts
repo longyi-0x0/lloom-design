@@ -1,6 +1,6 @@
 import { annotation } from "@lonyi/lloom-project";
 import { compileScene } from "@lonyi/lloom-scene";
-import { mountArtwork } from "./artwork.js";
+import { mountArtwork } from "@lonyi/lloom-ui/artwork";
 import { EditorSession, visibleLayers } from "@lonyi/lloom-editor";
 import { createSvgImage } from "@lonyi/lloom-ui/stage";
 import {
@@ -11,7 +11,7 @@ import type { Document, DocumentOptions, Element as RegionElement, Layer, Operat
 import { mountFdLayerView, mountFdReferences, type FdLayerReference, type FdViewState } from "./layer-view.js";
 import { mountDesignView } from "./design-view.js";
 import { mountCanvasControls } from "./canvas-controls.js";
-import { action, isTyping, mountLayerInspection, mountStateStrip, reviewStates } from "./review.js";
+import { action, isTyping, mountLayerInspection, mountStateStrip, reviewStates } from "@lonyi/lloom-ui/review";
 
 type ViewState = Partial<FdViewState> & { stateId?: string; compare?: "states" | "views" };
 type Point = { layer: string; x: number; y: number; target: string };

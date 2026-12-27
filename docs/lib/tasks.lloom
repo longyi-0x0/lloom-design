@@ -1,0 +1,88 @@
+import { C, Mark } from "@lonyi/lloom-ui/theme.lloom"
+
+@behavior("放弃提案后保留任务记录。")
+@behavior("应用前遇到未保存的手动修改先展示冲突。")
+region Decision "提案选择" (320, 42) {
+  layer Buttons {
+    rect (0, 0, 90, 42) { fill: C.Field radius: 8 }
+    text (45, 26) "放弃" { size: 14 weight: 600 color: C.Sub align: center }
+    rect (100, 0, 220, 42) { fill: C.Brand radius: 8 }
+    text (210, 26) "应用到工程" { size: 14 weight: 600 color: C.Paper align: center }
+  }
+}
+
+region StatusSteps "任务进度" (320, 120) {
+  layer Done {
+    rect (10, 17, 1, 74) { fill: C.Line }
+    circle (10, 15, 9) { fill: #e2f4ee }
+    icon (2, 7, 16, 16) { name: "check" color: C.Green strokeWidth: 1.7 }
+    text (30, 20) "读取封面和组件引用" { size: 14 weight: 500 color: C.Ink }
+    circle (10, 54, 9) { fill: #e2f4ee }
+    icon (2, 46, 16, 16) { name: "check" color: C.Green strokeWidth: 1.7 }
+    text (30, 59) "生成唱片，保留播放控件" { size: 14 weight: 500 color: C.Ink }
+    circle (10, 93, 9) { fill: #e2f4ee }
+    icon (2, 85, 16, 16) { name: "check" color: C.Green strokeWidth: 1.7 }
+    text (30, 98) "检查播放中、暂停和缓冲中" { size: 14 weight: 500 color: C.Ink }
+  }
+  layer Running {
+    rect (0, 77, 320, 38) { fill: C.Paper }
+    circle (10, 93, 9) { fill: C.Light }
+    circle (10, 93, 4) { fill: C.Brand }
+    text (30, 98) "正在检查 3 个状态…" { size: 14 weight: 600 color: C.Brand }
+  }
+  state Complete "检查完成" { Done }
+  state Checking "检查中" { Done Running }
+}
+
+@constraint("切换模型不改变工程存放位置。")
+region Models "模型选择" (268, 340) {
+  layer Menu {
+    rect (0, 4, 268, 336) { radius: 14 fill: C.Ink opacity: 0.07 }
+    rect (0, 0, 268, 336) { radius: 14 fill: C.Paper stroke: C.Line }
+  }
+  layer Official {
+    scale Mark brand (17, 17, 18, 18)
+    text (42, 31) "lloom 官方" { size: 13 weight: 650 color: C.Brand }
+    text (22, 68) "自动选择" { size: 14 weight: 600 color: C.Brand }
+    text (22, 105) "GPT" { size: 14 color: C.Ink }
+    text (22, 141) "Claude" { size: 14 color: C.Ink }
+    rect (16, 158, 236, 1) { fill: C.Line }
+  }
+  layer Personal {
+    text (20, 185) "我的模型" { size: 13 weight: 600 color: C.Muted }
+    text (22, 220) "DeepSeek" { size: 14 color: C.Ink }
+    text (216, 220) "API Key" { size: 12 color: C.Sub align: center }
+    text (22, 255) "Ollama" { size: 14 color: C.Ink }
+    text (216, 255) "本机" { size: 12 color: C.Sub align: center }
+    rect (16, 275, 236, 1) { fill: C.Line }
+    icon (21, 296, 18, 18) { name: "add" color: C.Brand }
+    text (48, 310) "添加模型服务" { size: 14 weight: 600 color: C.Brand }
+  }
+  layer Login {
+    scale Mark brand (20, 21, 26, 26)
+    text (56, 41) "lloom 官方" { size: 16 weight: 650 color: C.Ink }
+    text (20, 75) "登录后即可使用官方模型" { size: 14 color: C.Sub }
+    rect signIn (20, 95, 228, 36) { fill: C.Brand radius: 8 }
+    text (134, 118) "登录 lloom" { size: 14 weight: 600 color: C.Paper align: center }
+    rect (16, 158, 236, 1) { fill: C.Line }
+  }
+  layer Automatic {
+    icon (231, 54, 18, 18) { name: "check" color: C.Brand }
+  }
+  layer Existing {
+    icon (114, 206, 18, 18) { name: "check" color: C.Brand }
+  }
+  layer Account {
+    text (20, 190) "当前账号" { size: 13 weight: 600 color: C.Muted }
+    text (20, 223) "林夏" { size: 16 weight: 650 color: C.Ink }
+    text (20, 253) "任务在云端运行，使用账号额度。" { size: 13 color: C.Sub }
+    rect (16, 275, 236, 1) { fill: C.Line }
+    text (20, 310) "退出登录" { size: 14 color: C.Sub }
+  }
+  state Personal "桌面 · 未登录" { Menu Login Personal Existing }
+  @behavior("登录后保留已选的个人服务。")
+  @behavior("退出登录时移除官方服务。")
+  state SignedIn "桌面 · 已登录" { Menu Official Personal Existing }
+  @data("网页只列出官方模型。")
+  state Cloud "Web · 官方模型" { Menu Official Automatic Account }
+}

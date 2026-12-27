@@ -1,10 +1,8 @@
 import { libraryDrawings } from "./gallery/library-drawings.js";
 import { LloomEditor } from "./editor.js";
-import { configName, type ArtboardContent, type ProjectFiles } from "./project-data.js";
-import { editProjectConfig } from "./project-config.js";
-import { mountProject } from "./project-view.js";
+import { configName, editProjectConfig, mountProject, type ArtboardContent, type ProjectFiles } from "@lonyi/lloom-ui/project";
 import { openProjectGallery } from "./gallery/workbench.js";
-import { append } from "./review.js";
+import { append } from "@lonyi/lloom-ui/review";
 
 async function fetchText(url: URL) {
   const response = await fetch(url);
