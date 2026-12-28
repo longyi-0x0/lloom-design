@@ -24,7 +24,7 @@
     color: var(--rw-ink, #edf2fa);
   }
   .document-files svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
-  .document-files .document-mark { color: var(--rw-accent); width: 22px; height: 22px; }
+  .document-files .document-mark { width: 22px; height: 22px; stroke-width: 2.9; }
   .document-files #filename {
     flex: 1;
     margin: 0 6px 0 9px;
@@ -47,7 +47,7 @@
   #dirty:empty, #error:empty { display: none; }
 </style>
 <div class="document-files" role="group" aria-label="文件">
-  <svg class="document-mark" viewBox="0 0 22 22" role="img" aria-label="lloom"><path d="M1 8 11 3 21 8 11 13Z M1 13 11 18 21 13"/></svg>
+  <svg class="document-mark" viewBox="0 0 24 24" role="img" aria-label="lloom"><path d="M10 4 5 16c-2.2 5 3 6 5.3.8L16 4l-5 12c-1.8 4.3 2.9 6.1 5.3 1l2.8-6.5"/></svg>
   <h1 id="filename">panel.lloom</h1>
   <input type="file" accept=".lloom" hidden>
   <span id="dirty" role="status"></span>
