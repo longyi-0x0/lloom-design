@@ -1,7 +1,7 @@
-import { Studio } from "@lonyi/lloom-ui/docs/pages/studio.lloom"
+import { Studio } from "@lonyi/lloom-ui/docs/examples/studio.lloom"
 import { Project } from "@lonyi/lloom-ui/docs/pages/project.lloom"
 import { Design } from "../lib/design.lloom"
-import { Events } from "@lonyi/lloom-ui/docs/pages/events.lloom"
+import { PageWorkspace } from "@lonyi/lloom-ui/docs/pages/page.lloom"
 
 @gallery("Design")
 @page("工作区/全景")
@@ -26,7 +26,7 @@ region CloudProject "云端工程" (1440, 900) {
 @viewport("网页端/工作台")
 region CloudCanvas "云端画布" (1440, 900) {
   layer Canvas {
-    Events screen (0, 0, 1440, 900) { desktopChrome: 0 webChrome: 1 }
+    PageWorkspace screen (0, 0, 1440, 900) { desktopChrome: 0 webChrome: 1 }
   }
   layer Selected {
     Design screen (0, 0, 1440, 900) { state: "CloudSelected" model: "官方 · 自动" }

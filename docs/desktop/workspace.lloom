@@ -1,8 +1,8 @@
 import { C, Mark } from "@lonyi/lloom-ui/docs/components/theme.lloom"
-import { CanvasStateRail, WindowControls, Window, Composer, PageViewTools } from "@lonyi/lloom-ui/docs/pages/shell.lloom"
+import { CanvasStateRail, WindowControls, Window, Composer, PageViewTools } from "@lonyi/lloom-ui/docs/components/shell.lloom"
 import { Decision } from "../lib/tasks.lloom"
 import { Pair } from "../lib/design.lloom"
-import { Player, Cover0, Record } from "@lonyi/lloom-ui/docs/pages/wave.lloom"
+import { Player, Cover0, Record } from "@lonyi/lloom-ui/docs/examples/wave.lloom"
 
 @gallery("Design")
 @layout("导航收进抽屉后仍保留审阅操作。")

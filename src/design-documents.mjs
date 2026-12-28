@@ -25,14 +25,14 @@ export const designDocuments = {
   gallery: new URL("docs/web/gallery.lloom", repository),
 };
 
-const shared = [component("controls"), component("navigation"), page("shell"), component("theme"), page("wave")];
-const studio = [page("proof"), page("studio")];
+const shared = [component("controls"), component("navigation"), component("shell"), component("theme"), uiFile("examples", "wave")];
+const studio = [page("proof"), uiFile("examples", "studio")];
 const dependencies = new Map([
   [designDocuments.vscode.href, [...shared, ...studio]],
   [designDocuments["vscode-gallery"].href, [designDocuments.panel]],
   [designDocuments.application.href, shared],
   [designDocuments.design.href, [
-    ...shared, ...studio, page("events"), designDocuments.application, designDocuments.panel,
+    ...shared, ...studio, page("page"), designDocuments.application, designDocuments.panel,
     designDocuments.vscode, designDocuments["vscode-gallery"],
     ...codexFiles("browser", "cards", "covers", "examples", "file", "gallery", "inline", "project"),
     ...designFiles("mobile/project", "desktop/project", "desktop/start", "desktop/login", "desktop/workspace",

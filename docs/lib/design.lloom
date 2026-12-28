@@ -1,7 +1,7 @@
 import { C, Mark } from "@lonyi/lloom-ui/docs/components/theme.lloom"
-import { Window, Context, Composer, StageTools } from "@lonyi/lloom-ui/docs/pages/shell.lloom"
+import { Window, Context, Composer, StageTools } from "@lonyi/lloom-ui/docs/components/shell.lloom"
 import { Decision, StatusSteps, Models } from "./tasks.lloom"
-import { Player, Cover0, Record } from "@lonyi/lloom-ui/docs/pages/wave.lloom"
+import { Player, Cover0, Record } from "@lonyi/lloom-ui/docs/examples/wave.lloom"
 
 @gallery("Design")
 @behavior("首次点击选择实例，再次深入才选择内部对象。")

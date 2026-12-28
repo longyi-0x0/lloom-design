@@ -49,7 +49,7 @@ lloom Design 把画布、手动编辑和 Agent 审阅放在同一个工作区。
 | 查看内容 | 打开稿件 | 建议切换的 Region 或状态 |
 | --- | --- | --- |
 | 启动、从零创作、模型与工程设置 | [start.lloom](docs/desktop/start.lloom) | Home、Settings |
-| 页面列表、状态预览、主窗口全景 | [studio.lloom](../../packages/lloom-ui/docs/pages/studio.lloom) | PageList、Playback、Studio、BoardGrid |
+| 页面列表、状态预览、主窗口全景 | [studio.lloom](../../packages/lloom-ui/docs/examples/studio.lloom) | PageList、Playback、Studio、BoardGrid |
 | 封面编辑、审阅与验收 | [proof.lloom](../../packages/lloom-ui/docs/pages/proof.lloom) | Proof 的 Select → Draft → Review → Compare → Zoom |
 | 桌面浏览、运行、历史 | [桌面外壳](docs/desktop/project.lloom) | DesktopProject、Preview、History |
 | 登录 | [桌面](docs/desktop/login.lloom)、[Web](docs/web/login.lloom) | DesktopLogin、WebLogin 共用 LoginForm |
@@ -57,9 +57,9 @@ lloom Design 把画布、手动编辑和 Agent 审阅放在同一个工作区。
 | 移动端浏览 | [移动外壳](docs/mobile/project.lloom) | MobileProject 的 Player → Pages → Album |
 | 跨空间全景与流程 | [project.lloom](../../packages/lloom-ui/docs/pages/project.lloom) | Project、PlaybackMap |
 | 选区、执行、提案、批注、手动编辑与异常恢复 | [design.lloom](docs/lib/design.lloom) | Design 的 Selected → Working → Review → States → Applied |
-| 设计说明、图层约束与源码定位 | [constraints.lloom](../../packages/lloom-ui/docs/pages/constraints.lloom) | Constraints 的标注与返回路径 |
-| 共用页面工作区 | [events.lloom](../../packages/lloom-ui/docs/pages/events.lloom) | [桌面、Web 和 Codex 的入口与宿主职责](../../docs/design.md#组件与宿主分工) |
-| 事件和页面跳转 | [events.lloom](../../packages/lloom-ui/docs/pages/events.lloom) | Events 的 Bindings、Connect 与 Flow |
+| 设计说明、图层约束与源码定位 | [page.lloom](../../packages/lloom-ui/docs/pages/page.lloom) | PageWorkspace 的约束标注与返回路径 |
+| 共用页面工作区 | [page.lloom](../../packages/lloom-ui/docs/pages/page.lloom) | [桌面、Web 和 Codex 的入口与宿主职责](../../docs/design.md#组件与宿主分工) |
+| 事件和页面跳转 | [page.lloom](../../packages/lloom-ui/docs/pages/page.lloom) | PageWorkspace 的 Bindings、Connect 与 Flow |
 | 紧凑桌面、授权、搜索、单文件 | [workspace.lloom](docs/desktop/workspace.lloom) | Compact、Guard、Search、FileView |
 | Codex 对话预览 | [inline.lloom](../lloom-codex/docs/inline.lloom) | 工程引用、独立试稿、组合预览和封面选案四张画板 |
 | Codex 文件、对话任务与全局入口 | [file](../lloom-codex/docs/file.lloom)、[cards](../lloom-codex/docs/cards.lloom)、[project](../lloom-codex/docs/project.lloom) | FileGallery、选案与确认卡片、GlobalDesign |
@@ -86,7 +86,7 @@ lloom Design 把画布、手动编辑和 Agent 审阅放在同一个工作区。
 
 [Web 入口](docs/web/project.lloom)与桌面共用 Project、Design 和 Window。登录、退出及后台任务见组件约束。
 
-[theme.lloom](../../packages/lloom-ui/docs/components/theme.lloom) 定义色板与品牌图形。[shell.lloom](../../packages/lloom-ui/docs/pages/shell.lloom) 提供共用工作区的示例外框和画布工具。[tasks.lloom](docs/lib/tasks.lloom) 提供 Design 的提案选择、任务进度和模型选择。[wave.lloom](../../packages/lloom-ui/docs/pages/wave.lloom) 封装跨宿主示例。
+[theme.lloom](../../packages/lloom-ui/docs/components/theme.lloom) 定义色板与品牌图形。[shell.lloom](../../packages/lloom-ui/docs/components/shell.lloom) 提供共用工作区的示例外框和画布工具。[tasks.lloom](docs/lib/tasks.lloom) 提供 Design 的提案选择、任务进度和模型选择。[wave.lloom](../../packages/lloom-ui/docs/examples/wave.lloom) 封装跨宿主示例。
 
 ### 宿主和插槽
 

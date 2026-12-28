@@ -139,6 +139,21 @@ region Gallery "组件画廊" {
   layer PortalSource {
     RegionPage content (280, 0, 920, 760) { state: "PortalSource" }
   }
+  layer NavComponentTree {
+    Catalog sidebar (0, 0, 280, 760) { state: "ComponentTree" }
+  }
+  layer NavComponentTreeTrend {
+    Catalog sidebar (0, 0, 280, 760) { state: "ComponentTreeTrend" }
+  }
+  layer NavComponentTreeCity {
+    Catalog sidebar (0, 0, 280, 760) { state: "ComponentTreeCity" }
+  }
+  layer NavCompactRoot {
+    Catalog sidebar (0, 0, 280, 760) { state: "CompactRoot" }
+  }
+  layer NavSingleRegion {
+    Catalog sidebar (0, 0, 280, 760) { state: "SingleRegion" }
+  }
   layer LocalControls "本地项目与扫描操作" {
     path divider "M20 690 H260" { stroke: #e2e5ef fill: none }
     path refresh "M186 722 A6 6 0 1 0 185 727 M186 717 V722 H181" { stroke: Color.Accent strokeWidth: 1.5 fill: none }
@@ -174,9 +189,26 @@ region Gallery "组件画廊" {
   state NoResults "搜索无结果" { Preview NavNoneFound LocalControls }
   state Loading "正在扫描组件" { Loading NavLoading }
   state Empty "画廊为空" { Empty NavEmpty }
-  state Broken "组件导入失败" { Broken NavBroken LocalControls }
-  state Diagnostics "扫描诊断" { Diagnostics NavIssues LocalControls }
+  state Broken "组件导入失败" { Broken NavBroken }
+  state Diagnostics "扫描诊断" { Diagnostics NavIssues }
+  state ComponentTreeRoot "按组件树 · 根组件" { Overview NavComponentTree LocalControls }
+  state ComponentTree "按组件树 · 构建趋势" { Component NavComponentTreeTrend LocalControls }
+  state ComponentTreeCity "按组件树 · 城市选择器" { PortalComparison NavComponentTreeCity LocalControls }
+  state CompactRoot "仅未分组 · 省略分组" { RootComponents NavCompactRoot LocalControls }
+  state SingleRegion "仅单组件 · 直出状态" { Preview NavSingleRegion LocalControls }
   on returnWorkbench WorkbenchControls.footer in WorkbenchOverview -> returnWorkbench
+  @setState("ComponentTreeRoot")
+  on showComponentTree NavAll.sidebar in Overview -> showComponentTree
+  @setState("ComponentTree")
+  on showComponentTree NavTrend.sidebar in Component -> showComponentTree
+  @setState("ComponentTreeCity")
+  on showComponentTree NavSelect.sidebar in PortalComparison -> showComponentTree
+  @setState("Overview")
+  on showGroups NavComponentTree.sidebar in ComponentTreeRoot -> showGroups
+  @setState("Component")
+  on showGroups NavComponentTreeTrend.sidebar in ComponentTree -> showGroups
+  @setState("PortalComparison")
+  on showGroups NavComponentTreeCity.sidebar in ComponentTreeCity -> showGroups
 }
 
 region ProjectNotice (920, 760) {

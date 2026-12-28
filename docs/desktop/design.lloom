@@ -1,5 +1,5 @@
 import { Design } from "../lib/design.lloom"
-import { Events } from "@lonyi/lloom-ui/docs/pages/events.lloom"
+import { PageWorkspace } from "@lonyi/lloom-ui/docs/pages/page.lloom"
 
 /// 同一张工作画板包含页面的观察方式、对象交互和设计任务。
 @gallery("Design")
@@ -7,10 +7,10 @@ import { Events } from "@lonyi/lloom-ui/docs/pages/events.lloom"
 @viewport("桌面端")
 region PageCanvas "页面工作区" (1440, 900) {
   layer Canvas {
-    Events screen (0, 0, 1440, 900)
+    PageWorkspace screen (0, 0, 1440, 900)
   }
   layer Interaction {
-    Events screen (0, 0, 1440, 900) { state: "Bindings" }
+    PageWorkspace screen (0, 0, 1440, 900) { state: "Bindings" }
   }
   layer Task {
     Design screen (0, 0, 1440, 900)

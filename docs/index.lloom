@@ -1,5 +1,5 @@
 import { C } from "@lonyi/lloom-ui/docs/components/theme.lloom"
-import { Studio } from "@lonyi/lloom-ui/docs/pages/studio.lloom"
+import { Studio } from "@lonyi/lloom-ui/docs/examples/studio.lloom"
 import { MobileProject } from "./mobile/project.lloom"
 import { InlinePreview, InlineReference, InlineSketch, InlineComposition } from "../../lloom-codex/docs/inline.lloom"
 import { FileGallery } from "../../lloom-codex/docs/file.lloom"

@@ -1,8 +1,8 @@
-import { Studio } from "@lonyi/lloom-ui/docs/pages/studio.lloom"
+import { Studio } from "@lonyi/lloom-ui/docs/examples/studio.lloom"
 import { Project } from "@lonyi/lloom-ui/docs/pages/project.lloom"
 import { C } from "@lonyi/lloom-ui/docs/components/theme.lloom"
-import { Window, WindowControls } from "@lonyi/lloom-ui/docs/pages/shell.lloom"
-import { Discover, Album, Player, Queue } from "@lonyi/lloom-ui/docs/pages/wave.lloom"
+import { Window, WindowControls } from "@lonyi/lloom-ui/docs/components/shell.lloom"
+import { Discover, Album, Player, Queue } from "@lonyi/lloom-ui/docs/examples/wave.lloom"
 
 /// 桌面从当前页面进入，跨空间操作集中在工程全景。
 @gallery("Design")
