@@ -1,14 +1,11 @@
-.local-fd-sidebar, .rw-design-tree, .rw-design-properties,
-.local-fd-picker, .local-fd-actions, .rw-design-bar,
+.local-fd-picker, .local-fd-actions,
 .lloom-editor .local-fd-rail > :is(button, .rw-canvas-controls) {
   background: var(--rw-glass);
   border: 1px solid var(--rw-rule);
   box-shadow: var(--rw-shadow);
-  backdrop-filter: blur(24px) saturate(135%);
-  border-radius: 22px;
+  border-radius: 10px;
 }
 .local-fd-sidebar, .rw-design-tree, .rw-design-properties {
-  margin: 12px;
   z-index: 5;
   min-width: 0;
 }
@@ -39,9 +36,9 @@
 .lloom-editor .rw-canvas-controls button:last-child { order: -1; }
 .lloom-editor .rw-canvas-controls button:first-child { order: 1; }
 .lloom-editor .local-fd-rail .fd-orbit-reset { order: 2; }
-.rw-design-bar { align-self: center; justify-self: center; padding: 2px 6px; min-height: 42px; }
-.rw-design .rw-design-tools button[aria-pressed="true"] { background: var(--rw-selected); border-radius: 16px; }
-.rw-design .rw-design-back { border-radius: 18px; min-width: 82px; }
+.rw-design-bar { padding: 9px 14px; min-height: 59px; gap: 4px 8px; }
+.rw-design .rw-design-tools button[aria-pressed="true"] { background: var(--rw-selected); border-radius: 7px; }
+.rw-design .rw-design-back { border-radius: 7px; min-width: 76px; }
 .rw-design-properties { padding: 18px; }
 .rw-design .rw-design-viewport:focus-visible { outline: 1px solid var(--rw-rule); border-radius: 18px; }
 @container (min-width: 721px) {
@@ -64,25 +61,73 @@
   .local-fd-comparison { padding: 70px 74px 24px 12px; }
   .rw-design, .rw-design[data-panel-side="right"] {
     grid-template-areas: "sidebar toolbar inspector" "sidebar canvas inspector" "sidebar status inspector";
-    grid-template-rows: 66px minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
   }
   .rw-design[data-panel-side="right"] { grid-template-areas: "inspector toolbar sidebar" "inspector canvas sidebar" "inspector status sidebar"; }
   .rw-design-workspace .local-fd-rail { inset: auto 10px 16px auto; }
   .rw-design-workspace .rw-canvas-controls { flex-direction: column; }
 }
-@container (max-width: 900px) {
+@container (max-width: 1040px) {
   .rw-design-bar { gap: 2px; flex-wrap: wrap; justify-content: center; }
-  .rw-design { grid-template-rows: auto minmax(0, 1fr) auto; }
   .rw-design-bar button { min-width: 0; padding-inline: 6px; }
 }
 @container (max-width: 720px) {
   .local-fd-state-bar { margin-block: 8px; padding-right: 48px; }
-  .local-fd-sidebar, .rw-design-tree, .rw-design-properties { margin: 6px; overflow: auto; }
+  .local-fd-sidebar { overflow: auto; }
   .local-fd-structure, .rw-design-tree-list { flex: none; overflow: visible; }
   .lloom-editor .local-fd-rail .fd-view-toggle { height: 38px; display: flex; justify-content: center; min-width: 70px; }
   .local-fd-rail .rw-canvas-controls { flex-direction: row-reverse; }
   .rw-design-bar { margin-top: 4px; }
-  .rw-design-tree .document-files #filename { min-width: 34px; }
-  .rw-design-tree .document-files button { width: 30px; }
-  .rw-design-tree .document-files { padding-inline: 5px; }
+}
+
+.lloom-editor :focus-visible { outline: 2px solid var(--rw-accent); outline-offset: -2px; }
+.lloom-editor .document-files { min-height: 58px; padding: 0 12px; border-bottom: 1px solid var(--rw-rule); }
+.lloom-editor .document-files .document-mark { width: 20px; height: 20px; padding: 4px; background: var(--rw-accent); color: white; border-radius: 8px; }
+.lloom-editor .document-files #filename { font-size: 13px; }
+.lloom-editor .document-files #dirty, .lloom-editor .document-files #error { padding: 0 6px 8px; }
+.lloom-editor .document-files #error { color: #b42318; }
+.lloom-editor .document-files #download { color: var(--rw-accent); background: var(--rw-selected); }
+.lloom-editor .review-back { margin: 8px 12px 0; }
+.rw-design .rw-design-state { margin: 0 12px; }
+.rw-design .rw-design-tree-list { padding: 14px 12px; }
+.rw-design .rw-design-row { min-height: 32px; }
+.rw-design .rw-design-properties { border-left: 1px solid var(--rw-rule); padding: 0 18px 18px; }
+.rw-design-properties h2 { display: flex; align-items: center; border-bottom: 1px solid var(--rw-rule); height: 58px; padding-inline: 18px; margin-inline: -18px; }
+.rw-design .rw-design-isolate[aria-pressed="true"] { background: var(--rw-selected); color: var(--rw-accent); }
+.rw-design-fields label:has(input[type="text"], textarea) { grid-column: 1 / -1; }
+.rw-design-fields :is(input, textarea) { background: var(--rw-canvas); color: var(--rw-ink); font-size: 13px; border-color: transparent; }
+.rw-design-fields :is(input, textarea):hover { border-color: var(--rw-rule); }
+.rw-design-fields :is(input, textarea):focus { background: var(--rw-surface); }
+.rw-design .rw-design-artboard { box-shadow: 0 10px 28px #22222b17, 0 1px 4px #22222b1a; }
+.lloom-editor .rw-design-history { padding-inline-start: 6px; }
+@container (max-width: 720px) {
+  .rw-design-bar { margin: 0; }
+  .rw-design .rw-design-bar button { font-size: 12px; padding: 4px 6px; min-width: auto; }
+  .rw-design-properties h2 { display: none; }
+  .rw-design .rw-design-tree-list { padding-inline: 6px; }
+  .rw-design-file-bar .document-files { flex: 1; min-width: 0; min-height: 46px; padding: 0; border: 0; }
+  .rw-design-file-bar .document-files .document-mark { display: none; }
+  .rw-design-file-bar .review-back { margin: 0 0 0 6px; }
+}
+
+.rw-design-artboard[data-isolated="true"] { background: #717786; }
+.rw-design-color { position: relative; grid-column: 1 / -1; }
+.rw-design-color label input { padding-inline-start: 40px; }
+.rw-design-color input.rw-design-swatch {
+  position: absolute;
+  bottom: 5px;
+  left: 6px;
+  width: 28px;
+  min-height: 25px;
+  height: 25px;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+@container (max-width: 720px) {
+  .rw-design .rw-design-pad { padding: 20px 16px 64px; }
+  .rw-design .rw-design-properties { border-inline-start: 0; padding-inline: 12px; }
+  .rw-design .rw-design-object-name { margin-top: 8px; font-size: 14px; overflow-wrap: anywhere; }
 }

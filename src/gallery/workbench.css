@@ -1,9 +1,27 @@
 .project-gallery-surface {
   --lloom-gallery-height: 100dvh;
+  --lloom-gallery-ink: var(--project-ink);
+  --lloom-gallery-muted: var(--project-muted);
+  --lloom-gallery-accent: var(--project-accent);
+  --lloom-gallery-line: var(--project-line);
+  --lloom-gallery-selected: var(--project-tint);
+  --lloom-gallery-stage: var(--application-background);
+  --lloom-gallery-sidebar: white;
   min-width: 0;
   height: 100%;
+  overflow: auto;
 }
 
+.project-gallery-surface .lloom-gallery .full-preview { background: var(--project-grid); }
+@media (min-width: 761px) {
+  .project-gallery-surface .lloom-gallery .shell { grid-template-columns: clamp(210px, 18vw, 264px) minmax(0, 1fr); }
+  .project-gallery-surface .lloom-gallery .sidebar { padding-inline: 12px; }
+  .project-gallery-surface .lloom-gallery .full-preview { height: max(270px, 100dvh - 192px); }
+  .project-gallery-surface .lloom-gallery .full-preview:not(.natural) > img {
+    max-height: max(226px, 100dvh - 236px);
+    object-fit: contain;
+  }
+}
 .project-gallery-return {
   display: flex;
   align-items: center;
@@ -12,7 +30,7 @@
   border-top: 1px solid var(--line);
   padding-top: 12px;
   font-size: 13px;
-  color: #50576c;
+  color: var(--muted);
 }
 
 .project-gallery-return span {
@@ -28,11 +46,11 @@
   border-radius: 6px;
   background: transparent;
   font: inherit;
-  color: #4933d3;
+  color: var(--accent);
   white-space: nowrap;
   cursor: pointer;
 }
 
 .project-gallery-return button:hover {
-  background-color: #efedff;
+  background-color: var(--selected);
 }

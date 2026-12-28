@@ -21,7 +21,7 @@
     flex-wrap: wrap;
     padding: 6px 10px 0 16px;
     min-height: 38px;
-    color: var(--rw-ink, #edf2fa);
+    color: var(--rw-ink, #202237);
   }
   .document-files svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
   .document-files .document-mark { width: 22px; height: 22px; stroke-width: 2.9; }
@@ -33,7 +33,7 @@
     overflow: hidden;
     white-space: nowrap;
   }
-  .lloom-editor .document-files button {
+  .lloom-editor .document-files button:not([hidden]) {
     display: grid;
     place-items: center;
     width: 35px;
@@ -43,7 +43,7 @@
   }
   #dirty, #error { order: 1; flex-basis: 100%; overflow-wrap: anywhere; font-size: 12px; }
   #dirty { color: var(--rw-accent); }
-  #error { color: #ffada1; }
+  #error { color: #b42318; }
   #dirty:empty, #error:empty { display: none; }
 </style>
 <div class="document-files" role="group" aria-label="文件">
@@ -55,6 +55,6 @@
   <button type="button" id="download" title="下载" aria-label="下载"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2v12m-5-5 5 5 5-5M2 14v5h18v-5"/></svg></button>
   <span id="error" role="alert"></span>
 </div>
-<main></main>
+<main class="lloom-workbench"></main>
 <script type="module" src="./dist/index.js"></script>
 </html>

@@ -207,11 +207,11 @@ export function mountFdReferences(
         else buttons.get(peer)?.focus({ preventScroll: true });
       },"fd-refs-link");
       link.title = "查看 " + peer.id;
-      const location = button(row,site.layer + " / " + site.instance,
+      const location = button(row,(site.layer || "默认插槽") + " / " + site.instance,
         () => onOpen(site.from,site.layer),"fd-refs-location");
       location.title = "定位到 " + site.from + " 的引用图层";
       const [x,y,w,h] = site.coords;
-      add(row,"span","",`(${x}, ${y}) · ${w} × ${h}` + (site.state ? " · " + site.state : ""));
+      if (site.coords.length) add(row,"span","",`(${x}, ${y}) · ${w} × ${h}` + (site.state ? " · " + site.state : ""));
     }
   }
   function choose(node: NodeInfo, scroll: boolean) {

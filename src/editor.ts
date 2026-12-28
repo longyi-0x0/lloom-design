@@ -1,7 +1,7 @@
 import { annotation } from "@lonyi/lloom-project";
 import { compileScene } from "@lonyi/lloom-scene";
-import { mountArtwork } from "@lonyi/lloom-ui/artwork";
-import { EditorSession, visibleLayers } from "@lonyi/lloom-editor";
+import { artworkTextBounds, mountArtwork } from "@lonyi/lloom-ui/artwork";
+import { EditorSession, visibleLayers, type EditorHistory } from "@lonyi/lloom-editor";
 import { createSvgImage } from "@lonyi/lloom-ui/stage";
 import {
   address, bounds, isInstance, readDocument, referenceMap, writeDocument,
@@ -17,6 +17,7 @@ type ViewState = Partial<FdViewState> & { stateId?: string; compare?: "states" |
 type Point = { layer: string; x: number; y: number; target: string };
 
 export interface EditorOptions {
+  history?: EditorHistory;
   fileControls?: HTMLElement;
   documentOptions?: DocumentOptions;
   onChange(source: string): void;
@@ -52,7 +53,6 @@ export class LloomEditor {
   private dialog?: HTMLDialogElement;
   private destroyed = false;
   private point?: Point;
-  private textMeasure?: CanvasRenderingContext2D | null;
   private panelSide: "left" | "right" = "left";
   private readonly expanded = new Set<string>();
   private treeRegion?: string;
@@ -107,11 +107,15 @@ export class LloomEditor {
     return { id };
   }
 
-  editLayer(region: string, state: string, layer: string) {
+  async finishEditing() {
+    return !this.destroyed && (!this.design || await this.design.settled()) && !this.destroyed;
+  }
+
+  editLayer(region: string, state: string, layer: string, object?: string) {
     this.session.switchVariant(region);
     this.session.setActiveState(state);
     this.state = { mode: "stack", stateId: state, layerId: layer };
-    this.enterDesign(layer);
+    this.enterDesign(layer, object);
   }
 
   setActiveState(id: string) {
@@ -190,6 +194,25 @@ export class LloomEditor {
       this.content.querySelector<HTMLButtonElement>(".local-fd-compare-action")?.focus();
     };
     make(views, "button", "引用关系").onclick = () => this.showReferences();
+    const history = this.session.createHistory();
+    const navigate = async (change: "undo" | "redo") => {
+      try {
+        if (!await history.apply(change)) return;
+        this.session.selection = undefined;
+        this.render();
+        this.content.querySelector<HTMLElement>(".local-fd-view-bar button:enabled")?.focus();
+      } catch (error) { this.options.onError?.(new Error(message(error))); }
+    };
+    for (const change of ["undo", "redo"] as const) {
+      const control = make(views, "button", change === "undo" ? "撤销" : "重做");
+      control.disabled = !history.status()[change];
+      control.onclick = () => void navigate(change);
+    }
+    host.addEventListener("keydown", event => {
+      if (isTyping(event.target) || !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "z") return;
+      event.preventDefault();
+      void navigate(event.shiftKey ? "redo" : "undo");
+    });
     this.mountCanvasPicker(toolbar, document);
     const childRegion = this.mountToolbarActions(toolbar, host);
 
@@ -252,6 +275,8 @@ export class LloomEditor {
       updateScale();
     }, edited => this.editLayers(edited), references, {
       layer, childRegion, workspace: this.content, canvas: rail, allLayers: document.layers,
+      otherStates: document.states.filter(item => item.id !== stateId),
+      editingState: !!stateId,
       expanded: this.expanded,
       clearSelection: () => { this.session.selection = undefined; },
       mountObjects: (container, id, select) => {
@@ -469,7 +494,7 @@ export class LloomEditor {
   }
 
   private stateLabel(document: Document, stateId?: string) {
-    return document.states.find(state => state.id === stateId)?.name ?? "全部图层";
+    return document.states.find(state => state.id === stateId)?.name ?? "普通图层";
   }
 
   private mountStateIndex(parent: HTMLElement, document: Document, stateId?: string) {
@@ -698,15 +723,13 @@ export class LloomEditor {
   private editLayers(edited: readonly (Pick<Layer, "id" | "name"> & Partial<Pick<Layer, "elements">>)[]) {
     try {
       const selectedLayer = this.session.editLayers(edited);
-      if (selectedLayer !== undefined) {
-        const source = this.session.data;
-        queueMicrotask(() => {
-          if (this.session.data !== source) return;
-          this.state.layerId = selectedLayer;
-          this.render();
-          this.board?.focusLayer();
-        });
-      }
+      const source = this.session.data;
+      queueMicrotask(() => {
+        if (this.session.data !== source) return;
+        if (selectedLayer !== undefined) this.state.layerId = selectedLayer;
+        this.render();
+        this.board?.focusLayer();
+      });
     } catch (error) {
       this.options.onError?.(new Error(message(error)));
       queueMicrotask(() => this.render());
@@ -715,18 +738,11 @@ export class LloomEditor {
 
   private objectBox(document: Document, item: RegionElement): Rectangle | undefined {
     if (item.type !== "text" || item.coords?.length === 4) return bounds(item);
-    const [x, y] = item.coords!;
     const resolve = (value: RegionElement["content"]) =>
       typeof value === "object" ? document.props[value.prop] : value;
-    const size = Math.max(1, Number(resolve(item.attrs?.size)) || 16);
-    const text = String(resolve(item.content) ?? "");
-    this.textMeasure ??= this.content.ownerDocument.createElement("canvas").getContext("2d");
-    const measure = this.textMeasure;
-    if (measure) measure.font = `${Number(resolve(item.attrs?.weight)) || 400} ${size}px serif`;
-    const width = Math.max(size / 2, measure?.measureText(text).width ?? size * text.length);
-    const align = resolve(item.attrs?.align);
-    const offset = align === "center" || align === "middle" ? width / 2 : align === "end" ? width : 0;
-    return [x - offset, y - size, width, size * 1.2];
+    return artworkTextBounds(this.content.ownerDocument, item.coords!, String(resolve(item.content) ?? ""), {
+      size: resolve(item.attrs?.size), weight: resolve(item.attrs?.weight), align: resolve(item.attrs?.align),
+    });
   }
 
   private async finishExtraction(stage: HTMLElement) {
@@ -738,7 +754,7 @@ export class LloomEditor {
     this.enterDesign(state.layerId);
   }
 
-  private enterDesign(layerId: string) {
+  private enterDesign(layerId: string, object?: string) {
     const region = this.session.regionId;
     const document = this.session.read(region);
     const viewport = this.board?.viewport();
@@ -750,12 +766,16 @@ export class LloomEditor {
     this.content.replaceChildren();
     const history = this.session.createHistory();
     const commit = async (change: Operation | "undo" | "redo") => {
-      if (await history.apply(change, () => this.design === workspace)) return this.session.read(region);
+      if (!await history.apply(change, () => !this.destroyed && this.design === workspace)) return;
+      const next = this.session.resolveDocument();
+      if (next.document.id === region && next.layers.length) return next.document;
+      this.render();
     };
     const workspace = mountDesignView(this.content, document, {
       layerId,
       stateLabel: this.stateLabel(document, this.state.stateId),
-      selected: this.session.selectionTarget(true),
+      selected: object ?? this.session.selectionTarget(true),
+      visible: model => visibleLayers(model, this.state.stateId),
       box: (model, item) => this.objectBox(model, item),
       commit,
       history: history.status,
@@ -768,9 +788,8 @@ export class LloomEditor {
     });
     this.design = workspace;
     this.content.querySelector<HTMLElement>(".rw-design")!.dataset.panelSide = this.panelSide;
-    if (this.options.fileControls) this.content.querySelector(".rw-design-tree")?.prepend(this.options.fileControls);
-    const tree = this.content.querySelector<HTMLElement>(".rw-design-tree");
-    if (tree) this.mountProjectBack(tree);
+    if (this.options.fileControls) workspace.fileBar.append(this.options.fileControls);
+    this.mountProjectBack(workspace.fileBar);
   }
 
   private mountProjectBack(sidebar: HTMLElement) {

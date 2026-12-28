@@ -27,6 +27,8 @@ export function mountFdLayerView(
   referencesByLayer: ReadonlyMap<string, readonly FdLayerReference[]>,
   controls: {
     layer: HTMLElement; childRegion: HTMLButtonElement; workspace: HTMLElement; canvas: HTMLElement; allLayers: readonly FdLayer[];
+    otherStates: readonly { name: string; layers: readonly string[] }[];
+    editingState: boolean;
     mountObjects(container: HTMLElement, id: string, select: () => void): void;
     expanded: Set<string>; clearSelection(): void; },
 ) {
@@ -106,7 +108,7 @@ export function mountFdLayerView(
   let serial = 0;
   const add = button("＋", () => {
     let id: string;
-    do { id = `layer-${++serial}`; } while (layers.some(layer => layer.id === id));
+    do { id = `layer-${++serial}`; } while (controls.allLayers.some(layer => layer.id === id) || layers.some(layer => layer.id === id));
     const layer = { id, name: `新图层 ${serial}` };
     edit([layer, ...layers]);
     openLayer(id);
@@ -142,10 +144,13 @@ export function mountFdLayerView(
   confirmation.className = "fd-layer-confirm";
   confirmation.hidden = true;
   const deleteLabel = document.createElement("span");
+  const sharedWith = (id: string) => controls.otherStates.filter(state => state.layers.includes(id));
   const remove = button("删除", () => {
     const layer = layers.find(item => item.id === state.layerId);
     if (layers.length < 2 || !layer) return;
-    deleteLabel.textContent = `删除「${layer.name}」？`;
+    const shared = sharedWith(layer.id).length > 0;
+    deleteLabel.textContent = shared ? `从当前状态移除「${layer.name}」？其他状态将保留此层。` : `删除「${layer.name}」？`;
+    confirmDelete.textContent = shared ? "确认移除" : "确认删除";
     layerMenu.hidden = true;
     layerMenu.open = false;
     confirmation.hidden = false;
@@ -297,7 +302,12 @@ export function mountFdLayerView(
     name.value = selected?.name ?? "";
     up.disabled = index < 1;
     down.disabled = index < 0 || index === layers.length - 1;
-    remove.disabled = layers.length < 2;
+    const shared = sharedWith(state.layerId);
+    const protectedLayer = shared.length > 0 && !controls.editingState;
+    remove.disabled = layers.length < 2 || protectedLayer;
+    remove.textContent = shared.length && controls.editingState ? "从当前状态移除" : "删除";
+    remove.title = protectedLayer ? "请先从使用此层的状态中移除 " + shared.map(item => item.name).join("、") :
+      layers.length < 2 ? "至少需要保留一个图层" : remove.textContent;
     for (const [id, { slot, target }] of entries) {
       const current = id === state.layerId;
       const extracted = detail && current;

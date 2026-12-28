@@ -16,8 +16,14 @@ async function startEditor() {
   filename.textContent = filename.title = name;
   let exported = source;
   let openRequest = 0;
+  function warnOnExit(event) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
   function updateFileStatus() {
     dirty.textContent = source === exported ? "" : "有未下载的修改";
+    if (source === exported) window.removeEventListener("beforeunload", warnOnExit);
+    else window.addEventListener("beforeunload", warnOnExit);
   }
   const options = {
     fileControls: document.querySelector(".document-files"),
@@ -43,7 +49,7 @@ async function startEditor() {
       const next = await file.text();
       const bundledUrl = Object.values(designDocuments).find(url => url.pathname.split("/").at(-1) === file.name);
       const documentOptions = bundledUrl ? (await loadDesignDocument(bundledUrl, next)).options : { id: file.name };
-      if (request !== openRequest) return;
+      if (!await editor.finishEditing() || request !== openRequest) return;
       if (source !== exported && !confirm("当前文档有未下载的修改。仍然打开新文档？")) return;
       source = exported = next;
       name = file.name;
@@ -60,7 +66,8 @@ async function startEditor() {
       if (request === openRequest) updateFileStatus();
     }
   };
-  document.querySelector("#download").onclick = () => {
+  document.querySelector("#download").onclick = async () => {
+    if (!await editor.finishEditing()) return;
     const url = URL.createObjectURL(new Blob([source], { type: "text/plain;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;
